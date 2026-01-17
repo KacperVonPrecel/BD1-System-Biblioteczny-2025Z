@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>List Borrowed</title>
+</head>
+<body>
+
+<form>
+
+    <select name="readerId" required>
+        <option th:each="reader : ${readers}"
+                th:value="${reader.id}"
+                th:text="${reader.firstName + ' ' + reader.lastName}">
+        </option>
+    </select>
+
+    <button type="submit"
+            formaction="/borrowed-books"
+            formmethod="get">
+        Currently Borrowed
+    </button>
+
+    <button type="submit"
+            formaction="/borrowed-history"
+            formmethod="get">
+        Borrowing History
+    </button>
+</form>
+
+</body>
+</html>

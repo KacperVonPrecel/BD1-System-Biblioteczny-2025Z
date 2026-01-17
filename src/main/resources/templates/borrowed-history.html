@@ -26,7 +26,6 @@
     <th>ID</th>
     <th>Date Borrowed</th>
     <th>Date Returned</th>
-    <th>Published Date</th>
     <th>Book Id</th>
     <th>ISBN</th>
     <th>Title</th>
@@ -34,16 +33,20 @@
   </tr>
   </thead>
   <tbody>
-  <tr th:each="book : ${books}">
-    <td th:text="${book.id}">1</td>
-    <td th:text="${book.bookInfo.ISBN}">978-1234567890</td>
-    <td th:text="${book.bookInfo.title}">Book Title</td>
-    <td th:text="${book.bookInfo.publishedDate}">2024-01-01</td>
+  <tr th:each="bb : ${borrowedBooks}">
+    <td th:text="${bb.id}"></td>
+    <td th:text="${bb.dateBorrowed}"></td>
+    <td th:text="${bb.dateReturned}"></td>
+
+    <td th:text="${bb.book.id}"></td>
+    <td th:text="${bb.book.bookInfo.ISBN}"></td>
+    <td th:text="${bb.book.bookInfo.title}"></td>
+    <td th:text="${bb.book.bookInfo.publishedDate}"></td>
   </tr>
   </tbody>
 </table>
 
-<div th:if="${#lists.isEmpty(books)}">
+<div th:if="${#lists.isEmpty(borrowedBooks)}">
   <p>No books found.</p>
 </div>
 </body>

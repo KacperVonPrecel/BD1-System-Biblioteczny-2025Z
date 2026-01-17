@@ -40,4 +40,10 @@ public class ReadersController {
         model.addAttribute("readers", readersRepository.findAll());
         return "list-readers";
     }
+
+    @GetMapping("/choose-reader")
+    public String showChooseForm(Model model) {
+        model.addAttribute("readers", readersRepository.findAll());
+        return "choose-reader";
+    }
 }

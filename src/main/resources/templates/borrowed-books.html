@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <title>Borrowed Books</title>
+  <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+    }
+    th {
+        background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+<h1>Borrowed History</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Date Borrowed</th>
+    <th>Due Date</th>
+    <th>Extended</th>
+    <th>Book Id</th>
+    <th>ISBN</th>
+    <th>Title</th>
+    <th>Published Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="bb : ${borrowedBooks}">
+    <td th:text="${bb.id}"></td>
+    <td th:text="${bb.dateBorrowed}"></td>
+    <td th:text="${bb.dueDate}"></td>
+    <td th:text="${bb.extended}"></td>
+    <td th:text="${bb.book.id}"></td>
+    <td th:text="${bb.book.bookInfo.ISBN}"></td>
+    <td th:text="${bb.book.bookInfo.title}"></td>
+    <td th:text="${bb.book.bookInfo.publishedDate}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<div th:if="${#lists.isEmpty(borrowedBooks)}">
+  <p>No books found.</p>
+</div>
+</body>
+</html>

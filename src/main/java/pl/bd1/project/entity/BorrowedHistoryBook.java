@@ -1,14 +1,12 @@
 package pl.bd1.project.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Table(name = "borrowed_books_history")
@@ -23,10 +21,20 @@ public class BorrowedHistoryBook {
     private Integer id;
 
     @NonNull
-    @Column(name="date-borrowed", nullable = false)
-    private Date dateBorrowed;
+    @Column(name="date_borrowed", nullable = false)
+    private LocalDate dateBorrowed;
 
-    @Column(name="date-returned", nullable = false)
-    private Date dateReturned;
+    @Column(name="date_returned", nullable = false)
+    private LocalDate dateReturned;
+
+    @NonNull
+    @ManyToOne
+    @JoinColumn(name = "readers_reader_id", nullable = false)
+    private Reader reader;
+
+    @NonNull
+    @ManyToOne
+    @JoinColumn(name = "books_book_id", nullable = false)
+    private Book book;
 
 }
