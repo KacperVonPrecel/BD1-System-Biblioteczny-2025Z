@@ -7,7 +7,7 @@ import lombok.*;
 @Entity
 @Table(name = "languages")
 @NoArgsConstructor
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Data
 public class Language
 {

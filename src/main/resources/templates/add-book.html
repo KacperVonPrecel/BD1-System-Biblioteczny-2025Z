@@ -2,25 +2,121 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Add Book Info</title>
+    <title>Add New Book</title>
     <style>
-        form {
-            max-width: 500px;
-            margin: 20px auto;
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
         }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
         label {
             display: block;
-            margin-top: 12px;
+            margin-top: 15px;
             font-weight: bold;
+            color: #444;
         }
-        input {
+
+        /* Helper text for inputs */
+        .hint {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: normal;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* General Inputs */
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        select {
             width: 100%;
-            padding: 8px;
-            margin-top: 4px;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
         }
+
+        /* Focus states */
+        input:focus, select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        /* Custom Scrollable Checkbox Container */
+        .checkbox-container {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 5px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .checkbox-item input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 0;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* Submit Button */
         button {
-            margin-top: 16px;
-            padding: 10px 16px;
+            margin-top: 25px;
+            padding: 12px;
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* Navigation Link */
+        .nav-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -28,22 +124,71 @@
 
 <h1>Add New Book Info</h1>
 
-<form th:action="@{/books/add}" th:object="${book}" method="post">
+<form th:action="@{/books/add}" th:object="${bookInfo}" method="post">
 
     <label for="isbn">ISBN</label>
-    <input type="text" id="isbn" th:field="*{ISBN}" placeholder="Enter ISBN" required />
+    <input type="text" id="isbn" th:field="*{ISBN}" placeholder="Enter ISBN (e.g. 978-3-16-148410-0)" required />
 
     <label for="title">Title</label>
-    <input type="text" id="title" th:field="*{title}" placeholder="Enter title" required />
+    <input type="text" id="title" th:field="*{title}" placeholder="Enter book title" required />
+
+
+    <label>Authors</label>
+
+    <span class="hint">1. Select existing authors (Hold CTRL/CMD to select multiple):</span>
+    <select name="authorIds" multiple size="5">
+        <option th:each="author : ${allAuthors}"
+                th:value="${author.id}"
+                th:text="${author.firstName + ' ' + author.lastName}">
+        </option>
+    </select>
+
+    <span class="hint" style="margin-top: 10px;">2. AND/OR Add new authors (separate with commas):</span>
+    <input type="text" name="newAuthorsString" placeholder="e.g. Stephen King, J.K. Rowling" />
+
+
+    <label>Categories</label>
+
+    <span class="hint">Select existing categories:</span>
+    <div class="checkbox-container">
+        <div th:each="cat : ${allCategories}" class="checkbox-item">
+            <input type="checkbox"
+                   name="categoryIds"
+                   th:value="${cat.id}"
+                   th:id="${'cat-' + cat.id}" />
+            <label th:for="${'cat-' + cat.id}"
+                   th:text="${cat.name}">
+            </label>
+        </div>
+    </div>
+
+    <span class="hint" style="margin-top: 10px;">Or create new categories (separate with commas):</span>
+    <input type="text" name="newCategoriesString" placeholder="e.g. Dystopian, Cyberpunk" />
+
+
+    <label>Language</label>
+    <span class="hint">Select existing or type a new one:</span>
+    <select name="languageId">
+        <option value="" disabled selected>-- Select Language --</option>
+        <option th:each="lang : ${allLanguages}"
+                th:value="${lang.id}"
+                th:text="${lang.name}">
+        </option>
+    </select>
+    <input type="text" name="newLanguageName" placeholder="Type new language here if not in list..." style="margin-top: 5px;" />
+
 
     <label for="publishedDate">Published Date</label>
     <input type="date" id="publishedDate" th:field="*{publishedDate}" />
 
-    <label for="copies">Copies</label>
+    <label for="copies">Initial Copies</label>
+    <span class="hint">How many physical copies are you adding now?</span>
     <input type="number" id="copies" name="copies" min="1" value="1" required />
 
-    <button type="submit">Save Book</button>
+    <button type="submit">Save Book & Add Copies</button>
 </form>
+
+<a href="/books/add-copies" class="nav-link">Already have this title? Add copies to existing book instead.</a>
 
 </body>
 </html>
