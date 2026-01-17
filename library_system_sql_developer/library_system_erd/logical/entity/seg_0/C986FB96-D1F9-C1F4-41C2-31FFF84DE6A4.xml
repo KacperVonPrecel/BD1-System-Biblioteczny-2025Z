@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C986FB96-D1F9-C1F4-41C2-31FFF84DE6A4" name="Borrowed_books_history">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:23:33 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="borrowed_history_id" id="9D8B374A-5FA9-E952-1EE7-DCD3585D7065">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:23:56 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="date_borrowed" id="70AF0F37-5AAF-6664-CD8F-E603CDEB80D3">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:24:35 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="date_returned" id="2FB60B27-9CAE-DA7C-93C4-D0C0E3DEB507">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:25:17 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="reader_id" id="AC830414-9F19-24B3-C1E6-8D7198462D40">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 19:26:46 UTC</createdTime>
+<generatorID>652756F8-FCEF-FA41-0FF8-EB29A1AA8B9C</generatorID>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<referedAttribute>55539ECC-B652-42CF-6429-81CE49A0C807</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="book_id" id="2E17F2CE-1D81-7202-1873-26C9B2999E59">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 19:41:24 UTC</createdTime>
+<generatorID>CB8619AC-5A31-6710-3137-A4DD7903B32D</generatorID>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<referedAttribute>031DCAB3-E497-CD3A-CCB3-CCDE080D3942</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="0E72CC2B-8A62-E272-B43C-8F2C0C96A856" name="List_of_borrowed_books PK">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:24:08 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>9D8B374A-5FA9-E952-1EE7-DCD3585D7065</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

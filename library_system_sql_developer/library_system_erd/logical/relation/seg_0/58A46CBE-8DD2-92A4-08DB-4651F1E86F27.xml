@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_Books_Languages" directorySegmentName="seg_0" id="58A46CBE-8DD2-92A4-08DB-4651F1E86F27">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 19:21:23 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<sourcePk>027E17C9-F9F7-D028-B732-82231BD2FBA4</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>characterizes</nameOnSource>
+<nameOnTarget>characterized by</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>ADAC2A1A-0D92-9A00-8D5B-22B3BC0477EA</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>6355EB55-B3B0-5D84-5239-EEC81D5FBBC3</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

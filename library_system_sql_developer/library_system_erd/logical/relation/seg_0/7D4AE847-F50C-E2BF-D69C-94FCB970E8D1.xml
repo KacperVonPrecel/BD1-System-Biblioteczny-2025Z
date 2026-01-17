@@ -1,0 +1,22 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_Books_BorrowedBooks" directorySegmentName="seg_0" id="7D4AE847-F50C-E2BF-D69C-94FCB970E8D1">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:55:54 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<sourcePk>61184C70-019E-E9D4-81EA-19E95EFBEAC9</sourcePk>
+<targetPk>1285877E-B213-728A-5C82-50FEBE5572AE</targetPk>
+<identifying>false</identifying>
+<nameOnSource>borrows</nameOnSource>
+<nameOnTarget>borrowed by</nameOnTarget>
+<optionalSource>false</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>588B2B4A-1D96-B40B-E9B8-DA79D46A3D23</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>BC1E439F-55F9-8C77-F49A-88D16F7D3810</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
