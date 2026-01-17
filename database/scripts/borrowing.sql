@@ -120,7 +120,24 @@ BEGIN
 END extend_borrowed_book;
 /
 
-CREATE OR REPLACE TRIGGER penalty_trigger
+CREATE OR REPLACE TRIGGER penalty_check
+BEFORE INSERT ON borrowed_books
+FOR EACH ROW
+DECLARE
+    v_reader_penalty    NUMBER;
+BEGIN
+    SELECT penalty
+    INTO v_reader_penalty
+    FROM readers
+    WHERE reader_id = :new.readers_reader_id;
+
+    IF v_reader_penalty > 0 THEN
+        RAISE_APPLICATION_ERROR(-20004, 'Reader has penalties and cannot borrow a book');
+    END IF;
+END penalty_check;
+/
+
+CREATE OR REPLACE TRIGGER penalty_add
 BEFORE INSERT ON borrowed_books_history
 FOR EACH ROW
 DECLARE
@@ -140,5 +157,5 @@ BEGIN
     UPDATE readers
     SET penalty = v_prev_penalty + (SYSDATE - v_due_date)
     WHERE reader_id = :new.readers_reader_id;
-END penalty_trigger;
+END penalty_add;
 /
