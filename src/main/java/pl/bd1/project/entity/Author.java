@@ -19,11 +19,11 @@ public class Author {
 
     @NonNull
     @Column(name = "first_name")
-    private String first_name;
+    private String firstName;
 
     @NonNull
     @Column(name = "last_name")
-    private String last_name;
+    private String lastName;
 
     @ManyToMany
     @JoinTable(

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Languages</title>
+    <style>
+        /* Basic styling for readability */
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Language List</h2>
+
+<div th:if="${languages.empty}">
+    <p>No languages found in the database.</p>
+</div>
+
+<table th:if="${!languages.empty}">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="language : ${languages}">
+        <td th:text="${language.id}">1</td>
+        <td th:text="${language.name}">Java</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

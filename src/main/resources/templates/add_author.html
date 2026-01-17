@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Author</title>
+    <style>
+        .form-container { max-width: 400px; margin: 20px auto; font-family: sans-serif; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        .cancel-link { margin-left: 10px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Add New Author</h2>
+
+    <form th:action="@{/authors/save}" th:object="${author}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text"
+                   id="firstName"
+                   th:field="*{firstName}"
+                   placeholder="Enter first name"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text"
+                   id="lastName"
+                   th:field="*{lastName}"
+                   placeholder="Enter last name"
+                   required />
+        </div>
+
+        <div>
+            <button type="submit">Save Author</button>
+            <a th:href="@{/authors}" class="cancel-link">Cancel</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

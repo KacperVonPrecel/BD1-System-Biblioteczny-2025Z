@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Category</title>
+    <style>
+        .form-container { max-width: 400px; margin: 20px auto; font-family: sans-serif; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+        .cancel-link { margin-left: 10px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Add New Category</h2>
+
+    <form th:action="@{/categories/save}" th:object="${category}" method="post">
+
+        <input type="hidden" th:field="*{categoryId}" />
+
+        <div class="form-group">
+            <label for="name">Category Name:</label>
+            <input type="text"
+                   id="name"
+                   th:field="*{name}"
+                   placeholder="Enter category name"
+                   required />
+        </div>
+
+        <div>
+            <button type="submit">Save Category</button>
+            <a th:href="@{/categories}" class="cancel-link">Cancel</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

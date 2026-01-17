@@ -17,7 +17,7 @@ public class BookCategory {
     @Id
     @Column(name = "category_id")
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    private Integer category_id;
+    private Integer categoryId;
 
     @Column(name = "name")
     private String name;
