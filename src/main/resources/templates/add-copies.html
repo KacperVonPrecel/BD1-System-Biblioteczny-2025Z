@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Copies</title>
+    <style>
+        /* Same styling as requested */
+        body { font-family: sans-serif; }
+        form { max-width: 500px; margin: 20px auto; border: 1px solid #ccc; padding: 20px; border-radius: 5px; }
+        h1 { text-align: center; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 16px; background-color: #28a745; color: white; border: none; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #218838; }
+        .nav-link { display: block; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Add Copies to Existing Book</h1>
+
+<form th:action="@{/books/add-copies}" method="post">
+
+    <label for="bookInfoId">Select Book</label>
+    <select id="bookInfoId" name="bookInfoId" required>
+        <option value="" disabled selected>-- Search by Title/ISBN --</option>
+        <option th:each="info : ${bookInfos}"
+                th:value="${info.id}"
+                th:text="${info.title} + ' (ISBN: ' + ${info.ISBN} + ')'"
+                th:selected="${selectedBook != null && selectedBook.id == info.id}">
+        </option>
+    </select>
+
+    <label for="copies">Number of New Copies</label>
+    <input type="number" id="copies" name="copies" min="1" value="1" required />
+
+    <button type="submit">Add Copies</button>
+</form>
+
+<a href="/books/add" class="nav-link">Create a completely new book?</a>
+
+</body>
+</html>

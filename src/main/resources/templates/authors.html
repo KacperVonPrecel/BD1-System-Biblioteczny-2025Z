@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Authors List</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Authors List</h2>
+
+<p><a th:href="@{/authors/add}">+ Add New Author</a></p>
+
+<div th:if="${authors.empty}">
+    <p>No authors found in the database.</p>
+</div>
+
+<table th:if="${!authors.empty}">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="author : ${authors}">
+        <td th:text="${author.id}">1</td>
+        <td th:text="${author.firstName}">John</td>
+        <td th:text="${author.lastName}">Doe</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
