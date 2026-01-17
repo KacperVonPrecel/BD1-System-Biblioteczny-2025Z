@@ -9,4 +9,5 @@ import java.util.List;
 public interface BorrowedBookRepository extends JpaRepository<BorrowedBook, Integer> {
 
     List<BorrowedBook> findByReaderId(Integer readerId);
+
 }

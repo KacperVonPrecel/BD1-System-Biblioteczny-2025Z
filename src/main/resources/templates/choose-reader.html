@@ -2,12 +2,14 @@
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>List Borrowed</title>
+    <title>Choose Reader</title>
 </head>
 <style>
     form {
         max-width: 500px;
         margin: 20px auto;
+        display: flex;
+        flex-direction: column;
     }
     label {
         display: block;
@@ -25,7 +27,7 @@
     }
 </style>
 <body>
-
+<h1>Choose Reader</h1>
 <form>
 
     <select name="readerId" required>
@@ -45,6 +47,12 @@
             formaction="/borrowed-history"
             formmethod="get">
         Borrowing History
+    </button>
+
+    <button type="submit"
+            formaction="/available-books"
+            formmethod="get">
+        Borrow Book
     </button>
 </form>
 

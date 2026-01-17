@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Available Books</title>
+  <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+    }
+    th {
+        background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Available Books</h1>
+
+<form th:action="@{/available-books}" method="get" style="margin-bottom:20px;">
+  <input type="hidden" name="readerId" th:value="${readerId}" />
+  <input type="text" name="title" placeholder="Search by title..." th:value="${title}" />
+  <button type="submit">Search</button>
+</form>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>ISBN</th>
+    <th>Title</th>
+    <th>Published Date</th>
+    <th>Library Name</th>
+    <th>City</th>
+    <th>Street</th>
+    <th>Borrow</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="book : ${books}">
+    <td th:text="${book.id}">1</td>
+    <td th:text="${book.bookInfo.ISBN}">978-1234567890</td>
+    <td th:text="${book.bookInfo.title}">Book Title</td>
+    <td th:text="${book.bookInfo.publishedDate}">2024-01-01</td>
+    <td th:text="${book.libraryBranch.name}"></td>
+    <td th:text="${book.libraryBranch.address.city}"></td>
+    <td th:text="${book.libraryBranch.address.street}"></td>
+    <td>
+    <form th:action="@{/borrow}" method="post">
+      <input type="hidden" name="bookId" th:value="${book.id}" />
+      <input type="hidden" name="readerId" th:value="${readerId}" />
+      <button type="submit">Borrow</button>
+    </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
