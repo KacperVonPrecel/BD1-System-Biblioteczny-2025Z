@@ -8,7 +8,7 @@ BEGIN
     LOOP
         EXIT WHEN cr%NOTFOUND;
         FETCH cr INTO v_rec_books;
-        dbms_output.put_line('Book older than 5 years, perform quality control: [' || v_rec_books.book_id || ', ' || v_rec_books.books_info_isbn || ']');
+        dbms_output.put_line('Book older than 5 years, perform quality control: [' || v_rec_books.book_id || ', ' || v_rec_books.books_info_isbn || '], ' || v_rec_books.acquisition_date);
     END LOOP;
     CLOSE cr;
 END;
