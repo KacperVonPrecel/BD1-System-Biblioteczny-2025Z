@@ -1,0 +1,176 @@
+# Dokumentacja
+
+## Temat projektu
+
+Zrobiliśmy bazę danych dla biblioteki, skupiając się na trzymaniu informacji o ksiązkach i ich wypożyczeniach. W bazie nie trzymamy żadnych informacji o pracownikach, którzy zarządzają biblioteka (np. informacji kto dodał daną książkę, autora itp. do bazy danych), czy informacji który pracownik wypożyczył książkę.
+
+Aplikacja komunikująca się z bazą danych jest napisane w javie, za pomocą spring boota, i do wyświetlania jest zastosowany thymeleaf.
+
+Program działa na standardowym porcie spring boota, czyli 8080. Aby zobaczyć działanie programu po uruchomieniu aplikacji przez gradle należy wpisać w przeglądarkę:
+
+```
+http://localhost:8080
+```
+
+## Diagram ER
+[] XXX
+
+## Skrypt do założenia schematu bazy danych
+
+## Skrypt do załadowania danych
+
+## Skrypty testujące bazę danych
+
+## Opis tabel
+
+- Jeżeli nie jest napisane inaczej w opisie danego pola, to dane pole jest obowiazkowe.
+
+### Addresses
+
+Tabela z danymi o adresach, dla [wydawców książki](#publishers)  i [filii biblioteki](#library_branches). 
+
+| Nazwa pola  | Opis                       |
+| :---------- | :------------------------- |
+| address_id  | Identyfikator adresu       |
+| street      | Nazwa ulicy danego adresu  |
+| postal_code | Kod pocztowy danego adresu |
+| city        | Miasto danego adresu       |
+
+### Library_branches
+
+Tabela z filiami biblioteki
+
+| Nazwa pola            | Opis                             |
+| :-------------------- | :------------------------------- |
+| branch_id             | Identyfikator filii              |
+| name                  | Nazwa filii                      |
+| addressess_address_id | Klucz obcy do adresu danej filii |
+
+### Publishers
+
+Tabela z wydawcami książek
+
+| Nazwa pola            | Opis                                 |
+| :-------------------- | :----------------------------------- |
+| publisher_id          | Identyfikator wydawcy                |
+| name                  | Nazwa wydawcy                        |
+| telephone             | Opcjonalny numer telefonu do wydawcy |
+| email                 | Adres email do wydawcy               |
+| addressess_address_id | Adres danego wydawcy                 |
+
+### Books_info
+
+Tabela z informacjami o książce
+
+| Nazwa pola              | Opis                                                              |
+| :---------------------- | :---------------------------------------------------------------- |
+| isbn                    | Identyfikator informacji o książce                                |
+| title                   | Tytuł książki                                                     |
+| publish_date            | Opcjonalna data wydania książki                                   |
+| is_age_restricted       | Informacja czy dana książka jest jedynie dla dorosłego czytelnika |
+| publishers_publisher_id | Identyfikator wydawcy ksiązki                                     |
+| languages_language_id   | Identyfikator języka w jakim języku dana książka została wydana   |
+
+### Languages 
+
+Tabela z językami w których książki mogą zostać napisane
+
+| Nazwa pola  | Opis                 |
+| :---------- | :------------------- |
+| language_id | Identyfikator języku |
+| name        | Nazwa języku         |
+
+### Book_categories
+
+Tabela z kategoriami książki
+
+| Nazwa pola  | Opis                                |
+| :---------- | :---------------------------------- |
+| category_id | Identyfikator kategorii dla książek |
+| name        | Nazwa kategorii                     |
+
+### Fk_books_bookcategories
+
+Tabela asocjacyjna służąca do przypisania kategorii do książek.
+
+| Nazwa pola                  | Opis                                |
+| :-------------------------- | :---------------------------------- |
+| book_categories_category_id | Identyfikator kategorii dla książek |
+| books_info_isbn             | Identyfikator informacji o książce  |
+
+### Authors
+
+Tabela z autorami książek.
+
+| Nazwa pola | Opis                 |
+| :--------- | :------------------- |
+| author_id  | Identyfikator autora |
+| first_name | Imię autora          |
+| last_name  | Nazwisko autor       |
+
+### Fk_books_authors
+
+Tabela asocjacyjna służąca do przypisania autorów do książek.
+
+| Nazwa pola        | Opis                               |
+| :---------------- | :--------------------------------- |
+| authors_author_id | Identyfikator autora               |
+| books_info_isbn   | Identyfikator informacji o książce |
+
+### Books
+
+Tabela z ksiązkami w bibliotece. Każdy rekord reprezentuje jedną fizyczną książke w bibliotece.
+
+| Nazwa pola                 | Opis                                                         |
+| :------------------------- | :----------------------------------------------------------- |
+| book_id                    | Identyfikator książki                                        |
+| acquisition_date           | Data zakupienia/otrzymania danej książki do biblioteki       |
+| library_branches_branch_id | Identyfikator filii biblioteki w której znajduję się książka |
+| books_info_isbn            | Identyfikator informacji o książce                           |
+
+### Readers
+
+Tabela z czytelnikami biblioteki .
+
+| Nazwa pola | Opis                                                                                            |
+| :--------- | :---------------------------------------------------------------------------------------------- |
+| reader_id  | Identyfikator czytelnika                                                                        |
+| first_name | Imię czytelnika                                                                                 |
+| last_name  | Nazwisko czytelnika                                                                             |
+| birth_date | Data urodzenia czytelnika                                                                       |
+| penalty    | Kwota w groszach do zapłacenia przez czytelnika, za przetrzymanie za długo wypożyczonej książki |
+
+### Borrowed_books 
+
+Tabela z informacjami o aktualnie wypożyczonych książkach (czyli wypożyczone, które nie zostały oddane). Po oddaniu dany rekord jest kasowany i tworzony w [borrowed_books_history](#borrowed_books_history)
+
+| Nazwa pola           | Opis                                                                                                                          |
+| :------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| borrowed_id          | Identyfikator wypożyczenia                                                                                                    |
+| date_borrowed        | Data wypożyczenia książki                                                                                                     |
+| due_date             | Data do kiedy dana książka powinna zostać oddana                                                                              |
+| is_due_date_extended | Informacja czy data oddania została przedłużona. Można tylko jeden raz przedłuż datę oddania, dla danego wypożeczenia książki |
+| books_book_id,       | Identyfikator wypożyczonej ksiązki                                                                                            |
+| readers_reader_id    | Identyfikator czytelnika który wypożyczył książke                                                                             |
+
+### Borrowed_books_history 
+
+Tabela z historią wypożyczeń książek
+
+| Nazwa pola          | Opis                                              |
+| :------------------ | :------------------------------------------------ |
+| borrowed_history_id | Identyfikator danych z historii wypożyczenia      |
+| date_borrowed       | Data wypożyczenia książki                         |
+| date_returned       | Data zwrócenia ksiązki                            |
+| books_book_id,      | Identyfikator wypożyczonej ksiązki                |
+| readers_reader_id   | Identyfikator czytelnika który wypożyczył książke |
+
+## Opis procedur/funkcji/wyzwalaczy
+
+XXX
+
+## Analiza rozwiązania
+
+- Zamiast numeru ISBN do identyfikacji książki w bazie danych, mógłby być identyfikator generowany przez bazę danych, ponieważ numer ISBN może nie istnieć dla niektórych książek
+- Podział na dwie tabela Borrowed_books i Borrowed_books_history przyspiesza wyszukiwanie informacji o obecnym wypożyczeniu książki i w ogóle informacji, czy jest ona wypożyczona, ale wymusza branie informacji z dwóch tabel w celu wyświetlenia informacji historii i aktualnych wypożyczeń użytkownika. Taki podział utrudnia również utrzymanie spójności danych w bazie danych. Trzeba pamiętać o zapisaniu rekordu Borrowed_books_history w tej samej transakcji co skasowanie rekordu z Borrowed_books.
+- Między informacjami o książkach nie ma żadnego powiązania, więc nie można trzymać żadnej informacji o serii książek itp. informacji.
