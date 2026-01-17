@@ -34,7 +34,7 @@ public class Publisher
     @NonNull
     @ManyToOne
     @JoinColumn(
-            name = "addresses_address_id"
+            name = "addresses_address_id", nullable = false
     )
     private Address address;
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Branches</title>
+    <link rel="stylesheet" th:href="@{/css/list.css}" />
+</head>
+<body>
+<h1>Library Branch List</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Address</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="branch : ${branches}">
+        <td th:text="${branch.id}"></td>
+        <td th:text="${branch.name}"></td>
+        <td th:text="${branch.address.street + ', ' + branch.address.city + ', ' + branch.address.postalCode}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/branches/new}">Add New Branch</a>
+</body>
+</html>

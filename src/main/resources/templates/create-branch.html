@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Library Branch</title>
+    <link rel="stylesheet" th:href="@{/css/create.css}" />
+</head>
+<body>
+<h1>Create Library Branch</h1>
+
+<form th:action="@{/branches/new}" th:object="${branch}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required />
+
+    <label>Address</label>
+    <select th:field="*{address.id}" required>
+        <option th:each="addr : ${addresses}"
+                th:value="${addr.id}"
+                th:text="${addr.street + ', ' + addr.city + ', ' + addr.postalCode}">
+        </option>
+    </select>
+
+    <button type="submit">Save Branch</button>
+</form>
+
+<a th:href="@{/branches/list}">View Library Branches</a>
+</body>
+</html>

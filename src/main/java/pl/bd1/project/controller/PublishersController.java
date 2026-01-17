@@ -16,7 +16,6 @@ import pl.bd1.project.repository.PublisherRepository;
 @RequestMapping("/publishers")
 public class PublishersController
 {
-
     private final @NonNull PublisherRepository publisherRepository;
     private final @NonNull AddressRepository addressRepository;
 
