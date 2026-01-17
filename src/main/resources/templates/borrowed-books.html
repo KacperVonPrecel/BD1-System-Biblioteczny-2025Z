@@ -43,6 +43,18 @@
     <td th:text="${bb.book.bookInfo.ISBN}"></td>
     <td th:text="${bb.book.bookInfo.title}"></td>
     <td th:text="${bb.book.bookInfo.publishedDate}"></td>
+    <td>
+      <form th:action="@{/borrowed/extend}" method="post" style="display:inline">
+        <input type="hidden" name="borrowedId" th:value="${bb.id}" />
+        <button type="submit">Extend</button>
+      </form>
+
+      <form th:action="@{/borrowed/return}" method="post" style="display:inline">
+        <input type="hidden" name="borrowedId" th:value="${bb.id}" />
+        <button type="submit">Return</button>
+      </form>
+    </td>
+    <input type="hidden" name="readerId" th:value="${bb.reader.id}" />
   </tr>
   </tbody>
 </table>

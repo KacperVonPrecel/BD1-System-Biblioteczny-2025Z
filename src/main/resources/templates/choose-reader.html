@@ -4,6 +4,26 @@
     <meta charset="UTF-8">
     <title>List Borrowed</title>
 </head>
+<style>
+    form {
+        max-width: 500px;
+        margin: 20px auto;
+    }
+    label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+    }
+    button {
+        margin-top: 16px;
+        padding: 10px 16px;
+    }
+</style>
 <body>
 
 <form>
@@ -11,7 +31,7 @@
     <select name="readerId" required>
         <option th:each="reader : ${readers}"
                 th:value="${reader.id}"
-                th:text="${reader.firstName + ' ' + reader.lastName}">
+                th:text="${reader.id + ' - ' + reader.firstName + ' ' + reader.lastName}">
         </option>
     </select>
 
