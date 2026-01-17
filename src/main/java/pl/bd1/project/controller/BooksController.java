@@ -27,7 +27,7 @@ public class BooksController
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    @GetMapping("/books")
+    @GetMapping("/books/list")
     public String showBooks(@NonNull Model model)
     {
         model.addAttribute("books", bookRepository.findAll());
