@@ -167,7 +167,27 @@ Tabela z historią wypożyczeń książek
 
 ## Opis procedur/funkcji/wyzwalaczy
 
-XXX
+### Procedury
+
+| Procedura | Opis |
+| --------- | ---- |
+| borrow_book(bookId, readerId) | Przyjmuje id książki, którą wypożyczył użytkownik o id `readerId`. Sprawdza czy są jeszcze książki do wypożyczenia oraz czy czytelnik spełnia wymagania wiekowe, a następnie dodaje książkę o danym id do tabeli `borrowed_books` |
+| return_book(borrowedId) | Przyjmuje id wskazujące na wypożyczoną książkę. Dodaje ją do `borrowed_books_history` oraz usuwa z `borrowed_books`. |
+| extend_borrowed_book(borrowedId) | Przyjmuje id wskazujące na wypożyczoną książkę. Jeśli nie była wcześniej przedłużana oraz jest przed datą oddania, oznacza ją jako przedłużoną (aby czytelnik nie mógł tego robić wielokrotnie) oraz dodaje do `due_date` 30 dni. |
+| books_quality_control | Wykorzystując jawny kursor wypisuje wszystkie id, ISBN oraz datę pozyskania książek starszych niż 5 lat. |
+
+### Funkcje
+| Funkcja | Opis |
+| ------- | ---- |
+| books_quality_control_total | Wykorzystując jawny kursor zlicza liczbę książek pozyskanych wcześniej niż 5 lat temu. |
+| books_isbn_prefix_total(prefix) | Wykorzystując kursor niejawny zlicza liczbę książek, których ISBN zaczyna się od podanego prefiksu. |
+
+### Wyzwalacze
+
+| Wyzwalacz | Opis |
+| --------- | ---- |
+| penalty_check | Przed dodaniem nowej książki do `borrowed_books` sprawdza czy użytkownik nie posiada kar. Jeżeli je posiada anuluje operacje. |
+| penalty_add | Przed dodaniem ksiązki do `borrowed_books_history` (czyli przy oddawaniu książki) przelicza ile kary powinien dostać czytelnik. Jeżeli oddał przed czasem jest to 0, a w przeciwnym wypadku jest to przelicznik 1 za każdy dzień po terminie. |
 
 ## Analiza rozwiązania
 
