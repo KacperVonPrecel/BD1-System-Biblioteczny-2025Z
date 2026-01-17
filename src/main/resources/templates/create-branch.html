@@ -8,7 +8,7 @@
 <body>
 <h1>Create Library Branch</h1>
 
-<form th:action="@{/branches/new}" th:object="${branch}" method="post">
+<form th:action="@{/library_branches/new}" th:object="${branch}" method="post">
     <label>Name</label>
     <input type="text" th:field="*{name}" required />
 
@@ -23,6 +23,6 @@
     <button type="submit">Save Branch</button>
 </form>
 
-<a th:href="@{/branches/list}">View Library Branches</a>
+<a th:href="@{/library_branches/list}">View Library Branches</a>
 </body>
 </html>
