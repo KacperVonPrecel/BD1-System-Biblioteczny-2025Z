@@ -3,7 +3,7 @@ package pl.bd1.project.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Table(name = "book")
+@Table(name = "books")
 @Entity
 @NoArgsConstructor
 @RequiredArgsConstructor
@@ -17,5 +17,8 @@ public class Book
 
     @NonNull
     @ManyToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(
+            name = "books_info_isbn"
+    )
     private BookInfo bookInfo;
 }
