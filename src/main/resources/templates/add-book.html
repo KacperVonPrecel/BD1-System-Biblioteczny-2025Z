@@ -177,6 +177,14 @@
     </select>
     <input type="text" name="newLanguageName" placeholder="Type new language here if not in list..." style="margin-top: 5px;" />
 
+    <label>Publisher</label>
+    <select name="publisherId" required>
+        <option value="" disabled selected>-- Select Publisher --</option>
+        <option th:each="pub : ${publishers}"
+                th:value="${pub.id}"
+                th:text="${pub.name}">
+        </option>
+    </select>
 
     <label for="publishedDate">Published Date</label>
     <input type="date" id="publishedDate" th:field="*{publishedDate}" />

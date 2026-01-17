@@ -17,6 +17,7 @@ import java.util.Date;
 public class BorrowedHistoryBook {
     @NonNull
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name="borrowed_history_id", nullable = false)
     private Integer id;
 

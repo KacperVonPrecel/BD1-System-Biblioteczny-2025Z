@@ -34,4 +34,8 @@ public class BookInfo
 
     @ManyToMany(mappedBy = "booksCategorized")
     private Set<BookCategory> categories;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "publishers_publisher_id")
+    private Publisher publisher;
 }

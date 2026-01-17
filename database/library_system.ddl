@@ -37,7 +37,7 @@ CREATE TABLE books (
     book_id                    NUMBER NOT NULL,
     acquisition_date           DATE NOT NULL,
     library_branches_branch_id NUMBER NOT NULL,
-    books_info_isbn            VARCHAR2(13 CHAR)
+    books_info_isbn            VARCHAR2(20 CHAR)
 );
 
 ALTER TABLE books ADD CONSTRAINT books_pk PRIMARY KEY ( book_id );
