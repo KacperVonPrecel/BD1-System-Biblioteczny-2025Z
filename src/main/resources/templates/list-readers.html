@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Readers List</title>
+  <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+    }
+    th {
+        background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Readers List</h1>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Surname</th>
+    <th>Birth Date</th>
+    <th>Penalty</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="reader : ${reader}">
+    <td th:text="${reader.id}"></td>
+    <td th:text="${reader.name}"></td>
+    <td th:text="${reader.surname}"></td>
+    <td th:text="${reader.birthDate}"></td>
+    <td th:text="${reader.penalty}"></td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
