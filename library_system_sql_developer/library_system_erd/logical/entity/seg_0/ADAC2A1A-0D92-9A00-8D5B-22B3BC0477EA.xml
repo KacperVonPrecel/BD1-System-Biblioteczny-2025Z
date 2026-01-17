@@ -1,0 +1,58 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="ADAC2A1A-0D92-9A00-8D5B-22B3BC0477EA" name="Languages">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:27:05 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="language_id" id="0F8C091B-E1F6-2BED-2AED-E2787D75C9E7">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:27:14 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="name" id="3E636C3A-7FA3-8075-4FB3-F2AA808E3B38">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:27:31 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="027E17C9-F9F7-D028-B732-82231BD2FBA4" name="Languages PK">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 18:27:29 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>0F8C091B-E1F6-2BED-2AED-E2787D75C9E7</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

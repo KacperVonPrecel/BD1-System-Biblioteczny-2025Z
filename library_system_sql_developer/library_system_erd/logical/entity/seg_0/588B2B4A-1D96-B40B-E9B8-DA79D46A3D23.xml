@@ -1,0 +1,111 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="588B2B4A-1D96-B40B-E9B8-DA79D46A3D23" name="Borrowed_books">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:54:46 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="borrowed_id" id="90C8A813-E617-83A2-9ACB-B0CD4ECDD1EA">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:54:54 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="date_borrowed" id="C491A8AE-9790-B345-2F63-FB3FCF664A3E">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:55:07 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="due_date" id="CDF69E9E-7BAF-4BB3-14B3-A299B0B8C70E">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:55:22 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="is_due_date_extended" id="E8D624B9-F8AF-B374-1C27-28D5FDF6C377">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:57:04 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="book_id" id="C1BDFDC1-3EC8-4D8C-EA0B-A4784D126D96">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:56:48 UTC</createdTime>
+<generatorID>7D4AE847-F50C-E2BF-D69C-94FCB970E8D1</generatorID>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<referedAttribute>031DCAB3-E497-CD3A-CCB3-CCDE080D3942</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="reader_id" id="13BAFAC4-39FA-FF55-F24E-649A0C2015E2">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:58:51 UTC</createdTime>
+<generatorID>F4FAD964-0D94-1578-744F-6DD6BF318C98</generatorID>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<referedAttribute>55539ECC-B652-42CF-6429-81CE49A0C807</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="61184C70-019E-E9D4-81EA-19E95EFBEAC9" name="Borrowed_books PK">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-17 09:55:06 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>90C8A813-E617-83A2-9ACB-B0CD4ECDD1EA</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

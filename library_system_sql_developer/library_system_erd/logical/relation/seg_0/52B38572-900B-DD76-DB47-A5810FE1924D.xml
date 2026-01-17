@@ -1,0 +1,22 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="FK_Publishers_Addresses" directorySegmentName="seg_0" id="52B38572-900B-DD76-DB47-A5810FE1924D">
+<createdBy>szprota</createdBy>
+<createdTime>2026-01-15 19:19:03 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<engineerTo>
+<item key="37034A1D-0950-560E-FFF0-062333F16241" value="true"/>
+</engineerTo>
+<sourcePk>36FD79B5-7F36-A1F8-E17C-665F6BA2601E</sourcePk>
+<targetPk>BCC2DF93-9644-3B1E-ADED-0E29F793A063</targetPk>
+<identifying>false</identifying>
+<nameOnSource>locates</nameOnSource>
+<nameOnTarget>located by</nameOnTarget>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>E43072C5-77B5-09FE-DCA6-BEB74C51E4A0</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>3AAA0D6F-ADBD-9E2E-D38A-3BAA95F0D67E</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

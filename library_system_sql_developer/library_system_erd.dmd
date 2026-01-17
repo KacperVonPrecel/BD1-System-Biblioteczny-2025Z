@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="library_system_erd" id="83BF9E12-E404-EDC7-11C9-FC2791CF835C" version="3.5">
+<createdBy>kacsk</createdBy>
+<createdTime>2026-01-15 09:01:35 UTC</createdTime>
+<ownerDesignName>library_system_erd</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>83BF9E12-E404-EDC7-11C9-FC2791CF835C</designId>
+</OSDM_Design>
