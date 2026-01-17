@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Publisher</title>
+    <style>
+        form {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 16px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+<h1>Create Publisher</h1>
+
+<form th:action="@{/publishers/new}" th:object="${publisher}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required />
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" required />
+
+    <label>Telephone</label>
+    <input type="text" th:field="*{telephone}" />
+
+    <label>Address</label>
+    <select th:field="*{address.id}" required>
+        <option th:each="addr : ${addresses}"
+                th:value="${addr.id}"
+                th:text="${addr.street + ', ' + addr.city + ', ' + addr.postalCode}">
+        </option>
+    </select>
+
+    <button type="submit">Save Publisher</button>
+</form>
+
+<a th:href="@{/publishers/list}">View Publisher List</a>
+</body>
+</html>

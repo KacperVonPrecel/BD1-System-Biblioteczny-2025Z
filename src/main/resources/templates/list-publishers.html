@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Publisher List</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+<h1>Publisher List</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Telephone</th>
+        <th>Address</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pub : ${publishers}">
+        <td th:text="${pub.id}"></td>
+        <td th:text="${pub.name}"></td>
+        <td th:text="${pub.email}"></td>
+        <td th:text="${pub.telephone}"></td>
+        <td th:text="${pub.address.street + ', ' + pub.address.city + ', ' + pub.address.postalCode}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/publishers/new}">Add New Publisher</a>
+</body>
+</html>

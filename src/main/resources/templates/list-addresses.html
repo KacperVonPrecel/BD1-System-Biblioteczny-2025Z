@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Addresses</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+<h1>Address List</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>City</th>
+        <th>Postal Code</th>
+        <th>Street</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="addr : ${addresses}">
+        <td th:text="${addr.id}"></td>
+        <td th:text="${addr.city}"></td>
+        <td th:text="${addr.postalCode}"></td>
+        <td th:text="${addr.street}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/addresses/new}">Add New Address</a>
+</body>
+</html>

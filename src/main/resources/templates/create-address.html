@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add address</title>
+    <style>
+        form {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 16px;
+            padding: 10px 16px;
+        }
+    </style>
+</head>
+<body>
+<h1>Create New Address</h1>
+
+<form th:action="@{/addresses/new}" th:object="${address}" method="post">
+    <label>City</label>
+    <input type="text" th:field="*{city}" placeholder="Insert city" required />
+
+    <label>Postal Code</label>
+    <input type="text" th:field="*{postalCode}" placeholder="Insert postal code" required />
+
+    <label>Street</label>
+    <input type="text" th:field="*{street}" placeholder="Insert street" required />
+
+    <button type="submit">Save</button>
+</form>
+
+<a th:href="@{/addresses/list}">View Address List</a>
+</body>
+</html>
