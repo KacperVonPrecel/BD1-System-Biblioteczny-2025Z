@@ -1,13 +1,11 @@
 package pl.bd1.project.entity;
 
 import jakarta.annotation.Nonnull;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @Table(name = "books_info")
 @Entity
@@ -27,4 +25,13 @@ public class BookInfo
 
     @Column(name="published_date")
     private LocalDate publishedDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Language language;
+
+    @ManyToMany(mappedBy = "booksWritten")
+    Set<Author> authors;
+
+    @ManyToMany(mappedBy = "booksCategorized")
+    Set<BookCategory> categories;
 }
