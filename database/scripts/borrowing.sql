@@ -92,15 +92,20 @@ CREATE OR REPLACE PROCEDURE extend_borrowed_book (
     borrowedId  NUMBER
 ) AS
     v_was_extended  CHAR(1);
+    v_due_date      DATE;
     v_new_date      DATE;
 BEGIN
-    SELECT is_due_date_extended
-    INTO v_was_extended
+    SELECT is_due_date_extended, due_date
+    INTO v_was_extended, v_due_date
     FROM borrowed_books
     WHERE borrowed_id = borrowedId;
 
     IF v_was_extended = 'Y' THEN
         RAISE_APPLICATION_ERROR(-20003, 'Due date was already extended once');
+    END IF;
+
+    IF SYSDATE > v_due_date THEN
+        RAISE_APPLICATION_ERROR(-20005, 'Cannot extend due date after it has passed');
     END IF;
 
     SELECT due_date + 30
