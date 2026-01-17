@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book Info</title>
+    <style>
+        form {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 16px;
+            padding: 10px 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Add New Book Info</h1>
+
+<form th:action="@{/books/add}" th:object="${book}" method="post">
+
+    <label for="isbn">ISBN</label>
+    <input type="text" id="isbn" th:field="*{ISBN}" placeholder="Enter ISBN" required />
+
+    <label for="title">Title</label>
+    <input type="text" id="title" th:field="*{title}" placeholder="Enter title" required />
+
+    <label for="publishedDate">Published Date</label>
+    <input type="date" id="publishedDate" th:field="*{publishedDate}" />
+
+    <label for="copies">Copies</label>
+    <input type="number" id="copies" name="copies" min="1" value="1" required />
+
+    <button type="submit">Save Book</button>
+</form>
+
+</body>
+</html>

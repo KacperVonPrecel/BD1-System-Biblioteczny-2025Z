@@ -23,6 +23,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf:4.0.1'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc:4.0.1'
     implementation 'com.oracle.database.jdbc:ojdbc11:23.26.0.0.0'
+    compileOnly("org.projectlombok:lombok:1.18.42")
+    annotationProcessor("org.projectlombok:lombok:1.18.42")
 }
 
 tasks.named('test') {

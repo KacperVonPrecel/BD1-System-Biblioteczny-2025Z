@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Book List</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>ISBN</th>
+        <th>Title</th>
+        <th>Published Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.id}">1</td>
+        <td th:text="${book.bookInfo.ISBN}">978-1234567890</td>
+        <td th:text="${book.bookInfo.title}">Book Title</td>
+        <td th:text="${book.bookInfo.publishedDate}">2024-01-01</td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Optional empty state -->
+<div th:if="${#lists.isEmpty(books)}">
+    <p>No books found.</p>
+</div>
+
+</body>
+</html>
