@@ -27,6 +27,7 @@ public class BooksController
     private final @NonNull AuthorRepository authorRepository;
     private final @NonNull BookCategoryRepository bookCategoryRepository;
     private final @NonNull LanguageRepository languageRepository;
+    private final @NonNull PublisherRepository publisherRepository;
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -36,12 +37,14 @@ public class BooksController
             @NonNull AuthorRepository authorRepository,
             @NonNull BookCategoryRepository bookCategoryRepository,
             @NonNull LanguageRepository languageRepository,
+            @NonNull PublisherRepository publisherRepository,
             JdbcTemplate jdbcTemplate) {
         this.bookRepository = bookRepository;
         this.bookInfoRepository = bookInfoRepository;
         this.authorRepository = authorRepository;
         this.bookCategoryRepository = bookCategoryRepository;
         this.languageRepository = languageRepository;
+        this.publisherRepository = publisherRepository;
         this.jdbcTemplate = jdbcTemplate;
     }
 
@@ -59,6 +62,7 @@ public class BooksController
         model.addAttribute("categories", bookCategoryRepository.findAll());
         model.addAttribute("languages", languageRepository.findAll());
         model.addAttribute("authors", authorRepository.findAll());
+        model.addAttribute("publishers", publisherRepository.findAll());
         return "add-book";
     }
 
@@ -70,6 +74,7 @@ public class BooksController
                           @RequestParam(required = false) String categoriesInput,
                           @RequestParam(required = false) Integer languageId,
                           @RequestParam(required = false) String newLanguageName,
+                          @RequestParam Integer publisherId,
                           @RequestParam(defaultValue = "1") int copies)
     {
         Set<Author> finalAuthors = new HashSet<>();
@@ -110,6 +115,9 @@ public class BooksController
             finalLanguage = languageRepository.findById(languageId).orElse(null);
         }
         bookInfo.setLanguage(finalLanguage);
+
+        Publisher finalPublisher = publisherRepository.findById(publisherId).orElse(null);
+        bookInfo.setPublisher(finalPublisher);
 
         BookInfo savedInfo = bookInfoRepository.save(bookInfo);
         createCopies(savedInfo, copies);
