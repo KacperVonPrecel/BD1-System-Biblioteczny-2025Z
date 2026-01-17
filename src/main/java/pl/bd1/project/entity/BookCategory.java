@@ -1,9 +1,7 @@
 package pl.bd1.project.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 
 import java.util.Set;
 
@@ -12,13 +10,15 @@ import java.util.Set;
 @NoArgsConstructor
 @RequiredArgsConstructor
 @Data
-public class BookCategory {
+public class BookCategory
+{
 
     @Id
     @Column(name = "category_id")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer categoryId;
 
+    @NonNull
     @Column(name = "name")
     private String name;
 
@@ -28,6 +28,6 @@ public class BookCategory {
             joinColumns = @JoinColumn(name = "book_categories_category_id"),
             inverseJoinColumns = @JoinColumn(name = "books_info_isbn")
     )
-    Set<BookInfo> booksCategorized;
+    private Set<BookInfo> booksCategorized;
 
 }

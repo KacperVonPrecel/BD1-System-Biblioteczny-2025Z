@@ -24,9 +24,9 @@ public class AuthorController {
     }
 
     @GetMapping("/authors/add")
-    public String showAddAuthorForm(@NonNull Model model) {
+    public String showAddForm(@NonNull Model model) {
         model.addAttribute("author", new Author());
-        return "authorForm";
+        return "add-author";
     }
 
     @PostMapping("/authors/add")

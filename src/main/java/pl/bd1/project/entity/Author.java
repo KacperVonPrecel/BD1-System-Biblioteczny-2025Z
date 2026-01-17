@@ -14,7 +14,7 @@ public class Author {
 
     @Id
     @Column(name = "author_id")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @NonNull
@@ -31,5 +31,5 @@ public class Author {
             joinColumns = @JoinColumn(name = "authors_author_id"),
             inverseJoinColumns = @JoinColumn(name = "books_info_isbn")
     )
-    Set<BookInfo> booksWritten;
+    private Set<BookInfo> booksWritten;
 }

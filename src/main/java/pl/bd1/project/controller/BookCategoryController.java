@@ -19,14 +19,14 @@ public class BookCategoryController {
 
     @GetMapping("/categories")
     public String showCategories(@NonNull Model model) {
-        model.addAttribute("bookCategories", bookCategoryRepository.findAll());
+        model.addAttribute("category", bookCategoryRepository.findAll());
         return "categories";
     }
 
     @GetMapping("/categories/add")
     public String showAddForm(@NonNull Model model) {
-        model.addAttribute("bookCategories", new BookCategory());
-        return "categories_add";
+        model.addAttribute("category", new BookCategory());
+        return "add-category";
     }
 
     @PostMapping("/categories/add")

@@ -1,9 +1,8 @@
 package pl.bd1.project.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
 
 @Entity
 @Table(name = "languages")
@@ -13,10 +12,11 @@ import lombok.NoArgsConstructor;
 public class Language
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "language_id", nullable = false)
     private Integer id;
 
+    @NonNull
     @Column(name = "name", unique = true, nullable = false)
     private String name;
 }

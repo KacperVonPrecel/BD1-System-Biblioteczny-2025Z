@@ -4,36 +4,45 @@
     <meta charset="UTF-8">
     <title>Categories List</title>
     <style>
-        table { width: 50%; border-collapse: collapse; margin: 20px 0; font-family: sans-serif; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        th { background-color: #f8f9fa; }
-        a.add-btn { display: inline-block; padding: 8px 12px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
     </style>
 </head>
 <body>
 
-<h2>Book Categories</h2>
+<div class="container">
+    <h2>Book Categories</h2>
 
-<a th:href="@{/categories/add}" class="add-btn">+ Add Category</a>
+    <a th:href="@{/categories/add}" class="add-btn">+ Add New Category</a>
 
-<div th:if="${categories.empty}" style="margin-top: 20px;">
-    <p>No categories found.</p>
+    <div th:if="${categories == null or categories.empty}" class="empty-msg">
+        <p><strong>No categories found.</strong> Please add a category to get started.</p>
+    </div>
+
+    <table th:if="${categories != null and !categories.empty}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category : ${categories}">
+            <td th:text="${category.categoryId}">1</td>
+            <td th:text="${category.name}">Science Fiction</td>
+        </tr>
+        </tbody>
+    </table>
 </div>
-
-<table th:if="${!categories.empty}">
-    <thead>
-    <tr>
-        <th>Category ID</th>
-        <th>Name</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="category : ${categories}">
-        <td th:text="${category.categoryId}">1</td>
-        <td th:text="${category.name}">Science Fiction</td>
-    </tr>
-    </tbody>
-</table>
 
 </body>
 </html>

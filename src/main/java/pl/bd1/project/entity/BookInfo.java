@@ -1,6 +1,5 @@
 package pl.bd1.project.entity;
 
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -27,11 +26,12 @@ public class BookInfo
     private LocalDate publishedDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "languages_language_id")
     private Language language;
 
     @ManyToMany(mappedBy = "booksWritten")
-    Set<Author> authors;
+    private Set<Author> authors;
 
     @ManyToMany(mappedBy = "booksCategorized")
-    Set<BookCategory> categories;
+    private Set<BookCategory> categories;
 }

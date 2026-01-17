@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Add New Language</title>
-    <style>
-        .form-group { margin-bottom: 15px; }
-        .error { color: red; font-size: 0.9em; }
-    </style>
 </head>
 <body>
 
 <h2>Add New Language</h2>
 
-<form th:action="@{/languages/save}" th:object="${language}" method="post">
+<form th:action="@{/languages/add}" th:object="${language}" method="post">
 
     <input type="hidden" th:field="*{id}" />
 
