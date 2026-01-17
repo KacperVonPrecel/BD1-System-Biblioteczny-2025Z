@@ -36,14 +36,14 @@ public class BooksController
             @NonNull AuthorRepository authorRepository,
             @NonNull BookCategoryRepository bookCategoryRepository,
             @NonNull LanguageRepository languageRepository,
-            JdbcTemplate jdbcTemplate)
-    {
+            JdbcTemplate jdbcTemplate) {
         this.bookRepository = bookRepository;
         this.bookInfoRepository = bookInfoRepository;
         this.authorRepository = authorRepository;
         this.bookCategoryRepository = bookCategoryRepository;
         this.languageRepository = languageRepository;
         this.jdbcTemplate = jdbcTemplate;
+    }
 
     @GetMapping("/books/list")
     public String showBooks(@NonNull Model model)
@@ -137,29 +137,6 @@ public class BooksController
         return "redirect:/books";
     }
 
-    private Author getOrCreateAuthor(String fullName) {
-        fullName = fullName.trim();
-        String firstName = "";
-        String lastName = fullName;
-
-        int lastSpaceIndex = fullName.lastIndexOf(" ");
-        final String name = fullName.substring(0, lastSpaceIndex).trim();
-        final String surname = fullName.substring(lastSpaceIndex + 1).trim();
-
-        Optional<Author> existing = authorRepository.findByFirstNameAndLastName(firstName, lastName);
-        return existing.orElseGet(() -> authorRepository.save(new Author(name, surname)));
-    }
-
-    private BookCategory getOrCreateCategory(String name) {
-        return bookCategoryRepository.findByName(name)
-                .orElseGet(() -> bookCategoryRepository.save(new BookCategory(name)));
-    }
-
-    private void createCopies(BookInfo bookInfo, int count) {
-        for (int i = 0; i < count; i++) {
-            bookRepository.save(new Book(bookInfo));
-        }
-
     @GetMapping("/available-books")
     public String showAvailableBooks(@RequestParam Integer readerId,
                                      @RequestParam(required = false) String title,
@@ -192,4 +169,29 @@ public class BooksController
 
         return "redirect:/available-books?readerId=" + readerId;
     }
+
+    private Author getOrCreateAuthor(String fullName) {
+        fullName = fullName.trim();
+        String firstName = "";
+        String lastName = fullName;
+
+        int lastSpaceIndex = fullName.lastIndexOf(" ");
+        final String name = fullName.substring(0, lastSpaceIndex).trim();
+        final String surname = fullName.substring(lastSpaceIndex + 1).trim();
+
+        Optional<Author> existing = authorRepository.findByFirstNameAndLastName(firstName, lastName);
+        return existing.orElseGet(() -> authorRepository.save(new Author(name, surname)));
+    }
+
+    private BookCategory getOrCreateCategory(String name) {
+        return bookCategoryRepository.findByName(name)
+                .orElseGet(() -> bookCategoryRepository.save(new BookCategory(name)));
+    }
+
+    private void createCopies(BookInfo bookInfo, int count) {
+        for (int i = 0; i < count; i++) {
+            bookRepository.save(new Book(bookInfo));
+        }
+    }
+
 }

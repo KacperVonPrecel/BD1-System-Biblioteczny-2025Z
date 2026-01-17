@@ -12,7 +12,7 @@ import lombok.*;
 public class Language
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "language_id", nullable = false)
     private Integer id;
 
