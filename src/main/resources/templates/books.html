@@ -3,19 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Books</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-        }
-        th {
-            background-color: #f4f4f4;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/list.css}" />
 </head>
 <body>
 
@@ -39,11 +27,6 @@
     </tr>
     </tbody>
 </table>
-
-<!-- Optional empty state -->
-<div th:if="${#lists.isEmpty(books)}">
-    <p>No books found.</p>
-</div>
 
 </body>
 </html>

@@ -118,7 +118,7 @@ ALTER TABLE library_branches ADD CONSTRAINT library_branches_pk PRIMARY KEY ( br
 CREATE TABLE publishers (
     publisher_id         NUMBER NOT NULL,
     name                 VARCHAR2(30 CHAR) NOT NULL,
-    telephone            VARCHAR2(12 CHAR),
+    telephone            VARCHAR2(25 CHAR),
     email                VARCHAR2(50 CHAR) NOT NULL,
     addresses_address_id NUMBER NOT NULL
 );

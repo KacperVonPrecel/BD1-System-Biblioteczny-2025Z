@@ -21,4 +21,8 @@ public class Book
             name = "books_info_isbn"
     )
     private BookInfo bookInfo;
+
+    @ManyToOne
+    @JoinColumn(name = "library_branches_branch_id", nullable = false)
+    private LibraryBranch libraryBranch;
 }

@@ -1,6 +1,8 @@
 package pl.bd1.project.controller;
 
 import org.jspecify.annotations.NonNull;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.PreparedStatementCallback;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +17,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import java.util.List;
+
 @Controller
 public class BooksController
 {
@@ -24,21 +28,24 @@ public class BooksController
     private final @NonNull BookCategoryRepository bookCategoryRepository;
     private final @NonNull LanguageRepository languageRepository;
 
+    private final JdbcTemplate jdbcTemplate;
+
     public BooksController(
             @NonNull BookRepository bookRepository,
             @NonNull BookInfoRepository bookInfoRepository,
             @NonNull AuthorRepository authorRepository,
             @NonNull BookCategoryRepository bookCategoryRepository,
-            @NonNull LanguageRepository languageRepository)
+            @NonNull LanguageRepository languageRepository,
+            JdbcTemplate jdbcTemplate)
     {
         this.bookRepository = bookRepository;
         this.bookInfoRepository = bookInfoRepository;
         this.authorRepository = authorRepository;
         this.bookCategoryRepository = bookCategoryRepository;
         this.languageRepository = languageRepository;
-    }
+        this.jdbcTemplate = jdbcTemplate;
 
-    @GetMapping("/books")
+    @GetMapping("/books/list")
     public String showBooks(@NonNull Model model)
     {
         model.addAttribute("books", bookRepository.findAll());
@@ -152,5 +159,37 @@ public class BooksController
         for (int i = 0; i < count; i++) {
             bookRepository.save(new Book(bookInfo));
         }
+
+    @GetMapping("/available-books")
+    public String showAvailableBooks(@RequestParam Integer readerId,
+                                     @RequestParam(required = false) String title,
+                                     Model model) {
+        List<Book> books;
+        if (title != null && !title.isEmpty()) {
+            books = bookRepository.findAvailableBooksByTitle(title);
+        } else {
+            books = bookRepository.findAvailableBooks();
+        }
+
+        model.addAttribute("books", books);
+        model.addAttribute("readerId", readerId);
+        return "available-books";
+    }
+
+    @PostMapping("/borrow")
+    public String borrowBook(@RequestParam Integer bookId,
+                             @RequestParam Integer readerId) {
+
+        jdbcTemplate.execute(
+                "BEGIN borrow_book(?, ?); END;",
+                (PreparedStatementCallback<Object>) ps -> {
+                    ps.setInt(1, bookId);
+                    ps.setInt(2, readerId);
+                    ps.execute();
+                    return null;
+                }
+        );
+
+        return "redirect:/available-books?readerId=" + readerId;
     }
 }

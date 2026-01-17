@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Reader</title>
+    <link rel="stylesheet" th:href="@{/css/create.css}" />
+</head>
+<body>
+<h1>Add New Reader</h1>
+
+<form th:action="@{/readers/add}" th:object="${reader}" method="post">
+
+
+  <label for="firstName">First Name</label>
+  <input type="text" id="firstName" th:field="*{firstName}" placeholder="Enter name" required />
+
+  <label for="lastName">Last Name</label>
+  <input type="text" id="lastName" th:field="*{lastName}" placeholder="Enter surname" required/>
+
+  <label for="birthDate">Birthday</label>
+  <input type="date" id="birthDate" name="birthDate" required />
+
+  <button type="submit">Save Reader</button>
+</form>
+</body>
+</html>
