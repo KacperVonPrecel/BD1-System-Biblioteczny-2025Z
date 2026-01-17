@@ -25,6 +25,6 @@ public class BookInfo
     @Column(name="title", nullable = false)
     private String title;
 
-    @Column(name="published_date", nullable = true)
+    @Column(name="published_date")
     private LocalDate publishedDate;
 }
