@@ -17,9 +17,26 @@ http://localhost:8080
 
 ## Skrypt do założenia schematu bazy danych
 
+Skrypt został wygenerowany na podstawie diagramów przez program SQLDevelopr i jest dostępny [tutaj](/database/library_system.ddl).
+
 ## Skrypt do załadowania danych
 
+Skrypt powstał przez wygenerowanie przykładowych danych w plikach `.csv` przy użyciu Python i biblioteki Faker. Pliki `.csv` zostały następnie przerobione przez SQLDeveloper do skryptów SQL i mieszczą się [tutaj](/database/data_insert_scripts).
+
 ## Skrypty testujące bazę danych
+
+Testy zostały zrealizowane w postaci pakietów testujących. Wewnątrz znajdują się procedury przygotowujące testowe dane oraz funkcję sprawdzające poprawność wszelakich funkcji, procedur i wyzwalaczy.
+
+W skryptach testujących znajdują się następujące testy:
+
+| Test | Opis |
+| --- | --- |
+| test_quality_control_output | Test do [books_quality_control](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy podczas wykonywania nie zachodzą żadne błędy. |
+| test_quality_control_total_one_old | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki starszej niż 5 lat wynik odpowiednio się zmienia.  |
+| test_quality_control_total_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki wynik pozostaje taki sam. |
+| test_quality_control_total_two_old_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu 2 nowych książek starszych niż 5 lat i 1 nowszej wynik odpowiednio się zmienia. |
+| test_isbn_prefix_total_none | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym innym prefiksem niż poszukiwany wartość funkcji pozostaje taka sama. |
+| test_isbn_prefix_total | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym samym prefiksem wartość funkcji odpowiednio się zwiększa. |
 
 ## Opis tabel
 
