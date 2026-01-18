@@ -31,6 +31,16 @@ W skryptach testujących znajdują się następujące testy:
 
 | Test | Opis |
 | --- | --- |
+| test_no_available_copies | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_underage_restricted | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_reader_with_penalty | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_positive_unrestricted | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_positive_restricted_adult | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_return_moves_row_to_history | Test do [return_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_penalty_added_on_late_return | Test do [return_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_extend_positive | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_extend_already_extended | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). |
+| test_extend_after_due_date | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). |
 | test_quality_control_output | Test do [books_quality_control](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy podczas wykonywania nie zachodzą żadne błędy. |
 | test_quality_control_total_one_old | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki starszej niż 5 lat wynik odpowiednio się zmienia.  |
 | test_quality_control_total_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki wynik pozostaje taki sam. |
