@@ -34,6 +34,6 @@ public class AuthorController {
                                 @NonNull Author author)
     {
         authorRepository.save(author);
-        return "redirect:/author";
+        return "redirect:/authors";
     }
 }
