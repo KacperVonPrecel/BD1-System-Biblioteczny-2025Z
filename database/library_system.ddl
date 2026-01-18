@@ -77,11 +77,6 @@ CREATE TABLE borrowed_books_history (
     books_book_id       NUMBER NOT NULL
 );
 
-CREATE UNIQUE INDEX borrowed_books_history__idx ON
-    borrowed_books_history (
-        books_book_id
-    ASC );
-
 ALTER TABLE borrowed_books_history ADD CONSTRAINT borrowed_books_history_pk PRIMARY KEY ( borrowed_history_id );
 
 CREATE TABLE fk_books_authors (
