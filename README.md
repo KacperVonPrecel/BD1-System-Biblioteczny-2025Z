@@ -57,7 +57,12 @@ W skryptach testujących znajdują się następujące testy:
 | test_isbn_prefix_total_none | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym innym prefiksem niż poszukiwany wartość funkcji pozostaje taka sama.              |
 | test_isbn_prefix_total | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym samym prefiksem wartość funkcji odpowiednio się zwiększa.                         |
 
-W plikach z testami istnieje możliwość puszczenia wszystkich testów z danego pliku.
+W plikach z testami istnieje możliwość puszczenia wszystkich testów z danego pliku. Aby przechodził pierwszy test z pliku test_books trzeba zwiększyć rzomiar bufora dbms output. Można to zrobić używając takiej procedury:
+
+BEGIN
+DBMS_OUTPUT.ENABLE(1000000);
+END;
+/
 
 ## Opis tabel
 
