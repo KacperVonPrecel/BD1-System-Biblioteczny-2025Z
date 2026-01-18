@@ -17,6 +17,7 @@ public class Publisher
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "publisher_id")
+    @SequenceGenerator(allocationSize = 1)
     private Integer id;
 
     @NonNull

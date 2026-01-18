@@ -16,6 +16,7 @@ public class BookCategory
     @Id
     @Column(name = "category_id")
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(allocationSize = 1)
     private Integer categoryId;
 
     @NonNull

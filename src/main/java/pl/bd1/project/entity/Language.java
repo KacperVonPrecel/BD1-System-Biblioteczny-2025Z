@@ -14,6 +14,7 @@ public class Language
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "language_id", nullable = false)
+    @SequenceGenerator(allocationSize = 1)
     private Integer id;
 
     @NonNull

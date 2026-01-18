@@ -17,6 +17,7 @@ public class LibraryBranch
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "branch_id")
+    @SequenceGenerator(allocationSize = 1)
     private Integer id;
 
     @NonNull

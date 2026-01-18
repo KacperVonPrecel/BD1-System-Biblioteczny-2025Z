@@ -13,6 +13,7 @@ public class Book
     @Id
     @Column(name = "book_id")
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(allocationSize = 1)
     private Integer id;
 
     @NonNull

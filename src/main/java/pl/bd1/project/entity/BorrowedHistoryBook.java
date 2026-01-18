@@ -18,6 +18,7 @@ public class BorrowedHistoryBook {
     @NonNull
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(allocationSize = 1)
     @Column(name="borrowed_history_id", nullable = false)
     private Integer id;
 
