@@ -224,3 +224,4 @@ Tabela z historią wypożyczeń książek
 - Zamiast numeru ISBN do identyfikacji książki w bazie danych, mógłby być identyfikator generowany przez bazę danych, ponieważ numer ISBN może nie istnieć dla niektórych książek
 - Podział na dwie tabela Borrowed_books i Borrowed_books_history przyspiesza wyszukiwanie informacji o obecnym wypożyczeniu książki i w ogóle informacji, czy jest ona wypożyczona, ale wymusza branie informacji z dwóch tabel w celu wyświetlenia informacji historii i aktualnych wypożyczeń użytkownika. Taki podział utrudnia również utrzymanie spójności danych w bazie danych. Trzeba pamiętać o zapisaniu rekordu Borrowed_books_history w tej samej transakcji co skasowanie rekordu z Borrowed_books.
 - Między informacjami o książkach nie ma żadnego powiązania, więc nie można trzymać żadnej informacji o serii książek itp. informacji.
+- Zakładamy, że dana książka może mieć więcej niż jednego autora oraz może przynależeć do paru kategorii naraz.
