@@ -6,6 +6,7 @@ CREATE OR REPLACE PACKAGE borrow_tests IS
     FUNCTION test_positive_unrestricted RETURN BOOLEAN;
     FUNCTION test_positive_restricted_adult RETURN BOOLEAN;
     FUNCTION test_return_moves_row_to_history RETURN BOOLEAN;
+    FUNCTION test_penalty_added_on_late_return RETURN BOOLEAN;
     PROCEDURE run_all_tests;
 END;
 /
@@ -34,6 +35,7 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     --helper procedures for inserting test data
     PROCEDURE setup_reader_adult IS
     BEGIN
+        DELETE FROM borrowed_books WHERE readers_reader_id = c_reader_adult;
         DELETE FROM readers WHERE reader_id = c_reader_adult;
         INSERT INTO readers (reader_id, first_name, last_name, birth_date, penalty)
         VALUES (c_reader_adult, 'Marek', 'Duch', DATE '1990-01-01', 0);
@@ -85,13 +87,14 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     END;
     PROCEDURE setup_reader_underage IS
     BEGIN
-        DELETE FROM borrowed_books WHERE borrowed_id = c_reader_underage;
+        DELETE FROM borrowed_books WHERE readers_reader_id = c_reader_underage;
         DELETE FROM readers WHERE reader_id = c_reader_underage;
         INSERT INTO readers (reader_id, first_name, last_name, birth_date, penalty)
         VALUES (c_reader_underage, 'Marek', 'Duch', SYSDATE, 0);
     END;
     PROCEDURE setup_reader_with_penalty IS
     BEGIN
+        DELETE FROM borrowed_books WHERE readers_reader_id = c_reader_penalty;
         DELETE FROM readers WHERE reader_id = c_reader_penalty;
         INSERT INTO readers (reader_id, first_name, last_name, birth_date, penalty)
         VALUES (c_reader_penalty, 'Marek', 'Duch', DATE '1990-01-01', 200);
@@ -116,7 +119,9 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     END;
     PROCEDURE setup_book_restricted IS
     BEGIN
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unrestricted;
         DELETE FROM borrowed_books WHERE books_book_id = c_book_restricted;
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable;
         DELETE FROM books WHERE book_id = c_book_restricted;
         setup_books_info_restricted();
         setup_library_branch_test();
@@ -126,6 +131,8 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     PROCEDURE setup_book_unrestricted IS
     BEGIN
         DELETE FROM borrowed_books WHERE books_book_id = c_book_unrestricted;
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_restricted;
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable;
         DELETE FROM books WHERE book_id = c_book_unrestricted;
         setup_books_info_unrestricted();
         setup_library_branch_test();
@@ -135,6 +142,8 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     
     PROCEDURE setup_book_unavailable IS
     BEGIN
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unrestricted;
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_restricted;
         DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable;
         DELETE FROM books WHERE book_id = c_book_unavailable;
         setup_books_info_unrestricted();
@@ -148,9 +157,9 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
         setup_book_unavailable();
         DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable AND readers_reader_id = c_reader_underage;
         INSERT INTO borrowed_books (borrowed_id, date_borrowed, due_date, is_due_date_extended, books_book_id, readers_reader_id)
-        VALUES (c_borrowed_book , SYSDATE, SYSDATE + 30, 'N', c_book_unavailable, c_reader_underage);
-        COMMIT;
+        VALUES (c_borrowed_book , SYSDATE - 40, SYSDATE - 10, 'N', c_book_unavailable, c_reader_underage);
     END;
+    
     
     FUNCTION test_return_moves_row_to_history RETURN BOOLEAN IS
     v_count_borrowed NUMBER;
@@ -203,6 +212,8 @@ END;
     run_test('Positive unrestricted', test_positive_unrestricted, passed, failed);
     run_test('Positive restricted adult', test_positive_restricted_adult, passed, failed);
     run_test('Returning book moves row to history', test_return_moves_row_to_history, passed, failed);
+    run_test('Adding penalty when returning late', test_penalty_added_on_late_return, passed, failed);
+    
 
     DBMS_OUTPUT.PUT_LINE('====================');
     DBMS_OUTPUT.PUT_LINE('Tests passed: ' || passed);
@@ -296,9 +307,35 @@ BEGIN
         RETURN FALSE;
 END;
 END;
+
+FUNCTION test_penalty_added_on_late_return RETURN BOOLEAN IS
+    v_penalty_before NUMBER;
+    v_penalty_after  NUMBER;
+BEGIN
+    setup_borrowed_book();
+    SELECT penalty INTO v_penalty_before
+    FROM readers
+    WHERE reader_id = c_reader_underage;
+     BEGIN
+        return_book(c_borrowed_book);
+        ROLLBACK;
+        SELECT penalty INTO v_penalty_after
+        FROM readers
+        WHERE reader_id = c_reader_underage;
+
+        RETURN (v_penalty_after > v_penalty_before);
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            ROLLBACK;
+            DBMS_OUTPUT.PUT_LINE('ERROR in test_penalty_added_on_late_return: ' || SQLERRM);
+            RETURN FALSE;
+    END;
+    END;
+    
 END;
 /
-
+-----
 BEGIN
     borrow_tests.run_all_tests;
 END;
