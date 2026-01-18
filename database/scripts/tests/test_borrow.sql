@@ -7,6 +7,9 @@ CREATE OR REPLACE PACKAGE borrow_tests IS
     FUNCTION test_positive_restricted_adult RETURN BOOLEAN;
     FUNCTION test_return_moves_row_to_history RETURN BOOLEAN;
     FUNCTION test_penalty_added_on_late_return RETURN BOOLEAN;
+    FUNCTION test_extend_positive RETURN BOOLEAN;
+    FUNCTION test_extend_already_extended RETURN BOOLEAN;
+    FUNCTION test_extend_after_due_date RETURN BOOLEAN;
     PROCEDURE run_all_tests;
 END;
 /
@@ -28,7 +31,11 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     c_address_publisher             CONSTANT NUMBER := -5002;
     c_address_branch                CONSTANT NUMBER := -5003;
     c_language_test_id              CONSTANT NUMBER := -6001;
+    
     c_borrowed_book                 CONSTANT NUMBER := -7001;
+    c_borrowed_book_not_overdue     CONSTANT NUMBER := -7002;
+    c_borrowed_book_extended        CONSTANT NUMBER := -7003;
+    
     c_branch_test_id                CONSTANT NUMBER := -8001;
     
     
@@ -159,7 +166,22 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
         INSERT INTO borrowed_books (borrowed_id, date_borrowed, due_date, is_due_date_extended, books_book_id, readers_reader_id)
         VALUES (c_borrowed_book , SYSDATE - 40, SYSDATE - 10, 'N', c_book_unavailable, c_reader_underage);
     END;
-    
+    PROCEDURE setup_borrowed_book_not_overdue IS
+    BEGIN
+        setup_reader_underage();
+        setup_book_unavailable();
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable AND readers_reader_id = c_reader_underage;
+        INSERT INTO borrowed_books (borrowed_id, date_borrowed, due_date, is_due_date_extended, books_book_id, readers_reader_id)
+        VALUES (c_borrowed_book_not_overdue , SYSDATE, SYSDATE + 30, 'N', c_book_unavailable, c_reader_underage);
+    END;
+    PROCEDURE setup_borrowed_book_extended IS
+    BEGIN
+        setup_reader_underage();
+        setup_book_unavailable();
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable AND readers_reader_id = c_reader_underage;
+        INSERT INTO borrowed_books (borrowed_id, date_borrowed, due_date, is_due_date_extended, books_book_id, readers_reader_id)
+        VALUES (c_borrowed_book_extended , SYSDATE - 10, SYSDATE + 40, 'Y', c_book_unavailable, c_reader_underage);
+    END;
     
     FUNCTION test_return_moves_row_to_history RETURN BOOLEAN IS
     v_count_borrowed NUMBER;
@@ -168,7 +190,6 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     setup_borrowed_book();
     BEGIN
         return_book(c_borrowed_book);
-        ROLLBACK;
 
         -- borrowed_books no longer contains the row
         SELECT COUNT(*) INTO v_count_borrowed
@@ -180,6 +201,8 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
         FROM borrowed_books_history
         WHERE readers_reader_id = c_reader_underage
           AND books_book_id = c_book_unavailable;
+          
+        ROLLBACK;
         RETURN (v_count_borrowed = 0 AND v_count_history = 1);
     EXCEPTION
         WHEN OTHERS THEN
@@ -213,8 +236,10 @@ END;
     run_test('Positive restricted adult', test_positive_restricted_adult, passed, failed);
     run_test('Returning book moves row to history', test_return_moves_row_to_history, passed, failed);
     run_test('Adding penalty when returning late', test_penalty_added_on_late_return, passed, failed);
+    run_test('Extending due date when extending borrowed book', test_extend_positive, passed, failed); 
+    run_test('Extending due date when already extended', test_extend_already_extended, passed, failed);
+    run_test('Extending after due date', test_extend_after_due_date, passed, failed);
     
-
     DBMS_OUTPUT.PUT_LINE('====================');
     DBMS_OUTPUT.PUT_LINE('Tests passed: ' || passed);
     DBMS_OUTPUT.PUT_LINE('Tests failed: ' || failed);
@@ -318,11 +343,10 @@ BEGIN
     WHERE reader_id = c_reader_underage;
      BEGIN
         return_book(c_borrowed_book);
-        ROLLBACK;
         SELECT penalty INTO v_penalty_after
         FROM readers
         WHERE reader_id = c_reader_underage;
-
+        ROLLBACK;
         RETURN (v_penalty_after > v_penalty_before);
 
     EXCEPTION
@@ -333,6 +357,56 @@ BEGIN
     END;
     END;
     
+    FUNCTION test_extend_positive RETURN BOOLEAN IS
+        v_before DATE;
+        v_after  DATE;
+    BEGIN
+        setup_borrowed_book_not_overdue();
+        
+        SELECT due_date INTO v_before
+        FROM borrowed_books
+        WHERE borrowed_id = c_borrowed_book_not_overdue;
+        BEGIN
+            extend_borrowed_book(c_borrowed_book_not_overdue);
+            SELECT due_date INTO v_after
+            FROM borrowed_books
+            WHERE borrowed_id = c_borrowed_book_not_overdue;
+            ROLLBACK;
+            RETURN (v_after > v_before);
+        EXCEPTION
+            WHEN OTHERS THEN
+            ROLLBACK;
+            RETURN FALSE;
+    END;
+    END;
+    
+    FUNCTION test_extend_already_extended RETURN BOOLEAN IS
+    BEGIN
+        setup_borrowed_book_extended();
+        BEGIN
+        extend_borrowed_book(c_borrowed_book_extended);
+        ROLLBACK;
+        RETURN FALSE;
+        EXCEPTION
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RETURN TRUE;
+    END;
+    END;
+    
+    FUNCTION test_extend_after_due_date RETURN BOOLEAN IS
+    BEGIN
+        setup_borrowed_book();
+        BEGIN
+        extend_borrowed_book(c_borrowed_book);
+        ROLLBACK;
+        RETURN FALSE;
+        EXCEPTION
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RETURN TRUE;
+    END;
+    END;
 END;
 /
 -----
