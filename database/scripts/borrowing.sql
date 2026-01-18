@@ -50,8 +50,6 @@ BEGIN
         bookId,
         readerId
     );
-
-    COMMIT;
 END;
 /
 
@@ -83,8 +81,6 @@ BEGIN
 
     DELETE FROM borrowed_books
     WHERE borrowed_id = borrowedId;
-
-    COMMIT;
 END;
 /
 
@@ -120,8 +116,6 @@ BEGIN
     UPDATE borrowed_books
     SET due_date = v_new_date
     WHERE borrowed_id = borrowedId;
-
-    COMMIT;
 END extend_borrowed_book;
 /
 
@@ -163,4 +157,3 @@ BEGIN
     SET penalty = v_prev_penalty + (SYSDATE - v_due_date)
     WHERE reader_id = :new.readers_reader_id;
 END penalty_add;
-/
