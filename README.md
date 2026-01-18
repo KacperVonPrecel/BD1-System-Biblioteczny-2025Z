@@ -2,9 +2,9 @@
 
 ## Temat projektu
 
-Zrobiliśmy bazę danych dla biblioteki, skupiając się na trzymaniu informacji o ksiązkach i ich wypożyczeniach. W bazie nie trzymamy żadnych informacji o pracownikach, którzy zarządzają biblioteka (np. informacji kto dodał daną książkę, autora itp. do bazy danych), czy informacji który pracownik wypożyczył książkę.
+Zrobiliśmy bazę danych dla biblioteki, skupiając się na trzymaniu informacji o książkach i ich wypożyczeniach. W bazie nie trzymamy żadnych informacji o pracownikach, którzy zarządzają biblioteka (np. informacji kto dodał daną książkę, autora itp. do bazy danych), czy informacji który pracownik wypożyczył książkę.
 
-Aplikacja komunikująca się z bazą danych jest napisane w javie, za pomocą spring boota, i do wyświetlania jest zastosowany thymeleaf.
+Aplikacja komunikująca się z bazą danych jest napisana w javie, za pomocą spring boota, i do wyświetlania jest zastosowany thymeleaf.
 
 Program działa na standardowym porcie spring boota, czyli 8080. Aby zobaczyć działanie programu po uruchomieniu aplikacji przez gradle należy wpisać w przeglądarkę:
 
@@ -13,7 +13,10 @@ http://localhost:8080
 ```
 
 ## Diagram ER
-[] XXX
+![library_system_erd.png](library_system_erd.png)
+
+## Model relacyjny
+![library_system_relational.png](library_system_relational.png)
 
 ## Skrypt do założenia schematu bazy danych
 
