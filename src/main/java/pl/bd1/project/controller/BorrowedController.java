@@ -4,6 +4,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementCallback;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -35,6 +36,7 @@ public class BorrowedController {
     }
 
     @PostMapping("/borrowed-books/extend")
+    @Transactional
     public String extendBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId) {
         jdbcTemplate.execute("BEGIN extend_borrowed_book(?); END;",
                 (PreparedStatementCallback<Object>) ps -> {
@@ -47,6 +49,7 @@ public class BorrowedController {
 
 
     @PostMapping("/borrowed-books/return")
+    @Transactional
     public String returnBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId) {
         jdbcTemplate.execute("BEGIN return_borrowed_book(?); END;",
                 (PreparedStatementCallback<Object>) ps -> {
