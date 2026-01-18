@@ -45,13 +45,15 @@ public class BorrowedController {
             jdbcTemplate.execute("{call extend_borrowed_book(?)}", (CallableStatementCallback<Object>) cs -> {
                 cs.setInt(1, borrowedId);
                 cs.execute();
+                System.out.println("CallableStatement executed");
                 return null;
             });
+            System.out.println("Done extend");
             return "redirect:/borrowed-books?readerId=" + readerId;
         }catch (DataAccessException e) {
             String msg = e.getRootCause() != null ? e.getRootCause().getMessage() : e.getMessage();
             redirectAttributes.addFlashAttribute("errorMessage", msg);
-            return "redirect:/available-books?readerId=" + readerId;
+            return "redirect:/borrowed-books?readerId=" + readerId;
         }
     }
 
@@ -60,7 +62,7 @@ public class BorrowedController {
     @Transactional
     public String returnBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId, RedirectAttributes redirectAttributes) {
         try {
-        jdbcTemplate.execute("{call return_borrowed_book(?)}", (CallableStatementCallback<Object>) cs -> {
+        jdbcTemplate.execute("{call return_book(?)}", (CallableStatementCallback<Object>) cs -> {
             cs.setInt(1, borrowedId);
             cs.execute();
             return null;
@@ -68,7 +70,7 @@ public class BorrowedController {
         }catch (DataAccessException e) {
             String msg = e.getRootCause() != null ? e.getRootCause().getMessage() : e.getMessage();
             redirectAttributes.addFlashAttribute("errorMessage", msg);
-            return "redirect:/available-books?readerId=" + readerId;
+            return "redirect:/borrowed-books?readerId=" + readerId;
         }
         return "redirect:/borrowed-books?readerId=" + readerId;
     }

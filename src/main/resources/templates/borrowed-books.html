@@ -6,7 +6,7 @@
     <link rel="stylesheet" th:href="@{/css/list.css}" />
 </head>
 <body>
-<h1>Borrowed History</h1>
+<h1>Borrowed Books</h1>
 <div th:if="${errorMessage}" class="alert alert-danger">
   <p th:text="${errorMessage}"></p>
 </div>
@@ -35,17 +35,18 @@
     <td th:text="${bb.book.bookInfo.title}"></td>
     <td th:text="${bb.book.bookInfo.publishedDate}"></td>
     <td>
-      <form th:action="@{/borrowed/extend}" method="post" style="display:inline">
+      <form th:action="@{/borrowed-books/extend}" method="post" style="display:inline">
         <input type="hidden" name="borrowedId" th:value="${bb.id}" />
+        <input type="hidden" name="readerId" th:value="${bb.reader.id}" />
         <button type="submit">Extend</button>
       </form>
 
-      <form th:action="@{/borrowed/return}" method="post" style="display:inline">
+      <form th:action="@{/borrowed-books/return}" method="post" style="display:inline">
         <input type="hidden" name="borrowedId" th:value="${bb.id}" />
+        <input type="hidden" name="readerId" th:value="${bb.reader.id}" />
         <button type="submit">Return</button>
       </form>
     </td>
-    <input type="hidden" name="readerId" th:value="${bb.reader.id}" />
   </tr>
   </tbody>
 </table>
