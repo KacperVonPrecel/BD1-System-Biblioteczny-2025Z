@@ -12,6 +12,12 @@ Program działa na standardowym porcie spring boota, czyli 8080. Aby zobaczyć d
 http://localhost:8080
 ```
 
+Uruchomienie aplikacji:
+
+```
+./gradlew bootRun
+```
+
 ## Diagram ER
 ![library_system_erd.png](library_system_erd.png)
 
