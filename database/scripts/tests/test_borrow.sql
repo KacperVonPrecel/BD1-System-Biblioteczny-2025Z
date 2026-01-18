@@ -5,6 +5,7 @@ CREATE OR REPLACE PACKAGE borrow_tests IS
     FUNCTION test_reader_with_penalty RETURN BOOLEAN;
     FUNCTION test_positive_unrestricted RETURN BOOLEAN;
     FUNCTION test_positive_restricted_adult RETURN BOOLEAN;
+    FUNCTION test_return_moves_row_to_history RETURN BOOLEAN;
     PROCEDURE run_all_tests;
 END;
 /
@@ -59,6 +60,11 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     END;
     PROCEDURE setup_publisher_test IS
     BEGIN
+    DELETE FROM books
+    WHERE books_info_isbn IN (
+        SELECT isbn FROM books_info WHERE publishers_publisher_id = c_publisher_test_id
+    );
+    DELETE FROM books_info WHERE publishers_publisher_id = c_publisher_test_id;
         DELETE FROM publishers WHERE publisher_id = c_publisher_test_id;
         setup_address_publisher_test();
         INSERT INTO publishers (publisher_id, name, telephone, email, addresses_address_id)
@@ -66,12 +72,20 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     END;
     PROCEDURE setup_language_test IS
     BEGIN
+    DELETE FROM books
+    WHERE books_info_isbn IN (
+        SELECT isbn FROM books_info WHERE languages_language_id = c_language_test_id
+    );
+    DELETE FROM books_info WHERE languages_language_id = c_language_test_id;
+        DELETE FROM books_info WHERE languages_language_id = c_language_test_id;
+        DELETE FROM languages WHERE language_id = c_language_test_id;
         DELETE FROM languages WHERE language_id = c_language_test_id;
         INSERT INTO languages (language_id, name)
         VALUES (c_language_test_id, 'English');
     END;
     PROCEDURE setup_reader_underage IS
     BEGIN
+        DELETE FROM borrowed_books WHERE borrowed_id = c_reader_underage;
         DELETE FROM readers WHERE reader_id = c_reader_underage;
         INSERT INTO readers (reader_id, first_name, last_name, birth_date, penalty)
         VALUES (c_reader_underage, 'Marek', 'Duch', SYSDATE, 0);
@@ -84,42 +98,47 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     END;
     PROCEDURE setup_books_info_restricted IS
     BEGIN
-        setup_language_test();
+         DELETE FROM books WHERE books_info_isbn = c_books_info_restricted_isbn;
+         DELETE FROM books_info WHERE isbn = c_books_info_restricted_isbn;
+         setup_language_test();
         setup_publisher_test();
-        DELETE FROM books_info WHERE isbn = c_books_info_restricted_isbn;
         INSERT INTO books_info (isbn, title, published_date, is_age_restricted, publishers_publisher_id, languages_language_id)
         VALUES (c_books_info_restricted_isbn, 'Restricted Book', DATE '2020-01-01', 'Y', c_publisher_test_id, c_language_test_id);
     END;
     PROCEDURE setup_books_info_unrestricted IS
     BEGIN
+        DELETE FROM books WHERE books_info_isbn = c_books_info_unrestricted_isbn;
+        DELETE FROM books_info WHERE isbn = c_books_info_unrestricted_isbn;
         setup_language_test();
         setup_publisher_test();
-        DELETE FROM books_info WHERE isbn = c_books_info_unrestricted_isbn;
         INSERT INTO books_info (isbn, title, published_date, is_age_restricted, publishers_publisher_id, languages_language_id)
         VALUES (c_books_info_unrestricted_isbn, 'Unrestricted Book', DATE '2020-01-01', 'N', c_publisher_test_id, c_language_test_id);
     END;
     PROCEDURE setup_book_restricted IS
     BEGIN
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_restricted;
+        DELETE FROM books WHERE book_id = c_book_restricted;
         setup_books_info_restricted();
         setup_library_branch_test();
-        DELETE FROM books WHERE book_id = c_book_restricted;
         INSERT INTO books (book_id, acquisition_date, library_branches_branch_id, books_info_isbn)
         VALUES (c_book_restricted, SYSDATE, c_branch_test_id , c_books_info_restricted_isbn);
     END;
     PROCEDURE setup_book_unrestricted IS
     BEGIN
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unrestricted;
+        DELETE FROM books WHERE book_id = c_book_unrestricted;
         setup_books_info_unrestricted();
         setup_library_branch_test();
-        DELETE FROM books WHERE book_id = c_book_unrestricted;
         INSERT INTO books (book_id, acquisition_date, library_branches_branch_id, books_info_isbn)
         VALUES (c_book_unrestricted, SYSDATE, c_branch_test_id , c_books_info_unrestricted_isbn);
     END;
     
     PROCEDURE setup_book_unavailable IS
     BEGIN
-    setup_books_info_unrestricted();
-    setup_library_branch_test();
+        DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable;
         DELETE FROM books WHERE book_id = c_book_unavailable;
+        setup_books_info_unrestricted();
+        setup_library_branch_test();
         INSERT INTO books (book_id, acquisition_date, library_branches_branch_id, books_info_isbn)
         VALUES (c_book_unavailable, SYSDATE, c_branch_test_id , c_books_info_unrestricted_isbn);
     END;
@@ -130,7 +149,36 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
         DELETE FROM borrowed_books WHERE books_book_id = c_book_unavailable AND readers_reader_id = c_reader_underage;
         INSERT INTO borrowed_books (borrowed_id, date_borrowed, due_date, is_due_date_extended, books_book_id, readers_reader_id)
         VALUES (c_borrowed_book , SYSDATE, SYSDATE + 30, 'N', c_book_unavailable, c_reader_underage);
+        COMMIT;
     END;
+    
+    FUNCTION test_return_moves_row_to_history RETURN BOOLEAN IS
+    v_count_borrowed NUMBER;
+    v_count_history  NUMBER;
+    BEGIN
+    setup_borrowed_book();
+    BEGIN
+        return_book(c_borrowed_book);
+        ROLLBACK;
+
+        -- borrowed_books no longer contains the row
+        SELECT COUNT(*) INTO v_count_borrowed
+        FROM borrowed_books
+        WHERE borrowed_id = c_borrowed_book;
+
+        -- borrowed_books_history contains the row
+        SELECT COUNT(*) INTO v_count_history
+        FROM borrowed_books_history
+        WHERE readers_reader_id = c_reader_underage
+          AND books_book_id = c_book_unavailable;
+        RETURN (v_count_borrowed = 0 AND v_count_history = 1);
+    EXCEPTION
+        WHEN OTHERS THEN
+            DBMS_OUTPUT.PUT_LINE('ERROR in test_return_moves_row_to_history: ' || SQLERRM);
+            ROLLBACK;
+            RETURN FALSE;
+    END;
+END;
 
     --run a single test
     PROCEDURE run_test(p_name VARCHAR2, result BOOLEAN, passed IN OUT NUMBER, failed IN OUT NUMBER) IS
@@ -154,6 +202,7 @@ CREATE OR REPLACE PACKAGE BODY borrow_tests IS
     run_test('Reader with penalty', test_reader_with_penalty, passed, failed);
     run_test('Positive unrestricted', test_positive_unrestricted, passed, failed);
     run_test('Positive restricted adult', test_positive_restricted_adult, passed, failed);
+    run_test('Returning book moves row to history', test_return_moves_row_to_history, passed, failed);
 
     DBMS_OUTPUT.PUT_LINE('====================');
     DBMS_OUTPUT.PUT_LINE('Tests passed: ' || passed);
