@@ -1,6 +1,8 @@
 package pl.bd1.project.controller;
 
 import org.jspecify.annotations.NonNull;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.CallableStatementCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementCallback;
 import org.springframework.stereotype.Controller;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pl.bd1.project.entity.BorrowedBook;
 import pl.bd1.project.repository.BorrowedBookRepository;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -37,26 +40,36 @@ public class BorrowedController {
 
     @PostMapping("/borrowed-books/extend")
     @Transactional
-    public String extendBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId) {
-        jdbcTemplate.execute("BEGIN extend_borrowed_book(?); END;",
-                (PreparedStatementCallback<Object>) ps -> {
-                    ps.setInt(1, borrowedId);
-                    ps.execute();
-                    return null;
-                });
-        return "redirect:/borrowed-books?readerId=" + readerId;
+    public String extendBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId, RedirectAttributes redirectAttributes) {
+        try {
+            jdbcTemplate.execute("{call extend_borrowed_book(?)}", (CallableStatementCallback<Object>) cs -> {
+                cs.setInt(1, borrowedId);
+                cs.execute();
+                return null;
+            });
+            return "redirect:/borrowed-books?readerId=" + readerId;
+        }catch (DataAccessException e) {
+            String msg = e.getRootCause() != null ? e.getRootCause().getMessage() : e.getMessage();
+            redirectAttributes.addFlashAttribute("errorMessage", msg);
+            return "redirect:/available-books?readerId=" + readerId;
+        }
     }
 
 
     @PostMapping("/borrowed-books/return")
     @Transactional
-    public String returnBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId) {
-        jdbcTemplate.execute("BEGIN return_borrowed_book(?); END;",
-                (PreparedStatementCallback<Object>) ps -> {
-                    ps.setInt(1, borrowedId);
-                    ps.execute();
-                    return null;
-                });
+    public String returnBorrow(@RequestParam Integer borrowedId, @RequestParam Integer readerId, RedirectAttributes redirectAttributes) {
+        try {
+        jdbcTemplate.execute("{call return_borrowed_book(?)}", (CallableStatementCallback<Object>) cs -> {
+            cs.setInt(1, borrowedId);
+            cs.execute();
+            return null;
+        });
+        }catch (DataAccessException e) {
+            String msg = e.getRootCause() != null ? e.getRootCause().getMessage() : e.getMessage();
+            redirectAttributes.addFlashAttribute("errorMessage", msg);
+            return "redirect:/available-books?readerId=" + readerId;
+        }
         return "redirect:/borrowed-books?readerId=" + readerId;
     }
 

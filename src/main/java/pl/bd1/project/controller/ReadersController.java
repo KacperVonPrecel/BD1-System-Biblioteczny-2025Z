@@ -12,7 +12,6 @@ import pl.bd1.project.entity.Reader;
 import pl.bd1.project.repository.BookRepository;
 import pl.bd1.project.repository.ReadersRepository;
 
-@RequestMapping("/readers")
 @Controller
 public class ReadersController {
     private final @NonNull ReadersRepository readersRepository;
@@ -21,7 +20,7 @@ public class ReadersController {
         this.readersRepository = readersRepository;
     }
 
-    @GetMapping("/add")
+    @GetMapping("/readers/add")
     public String showAddForm(@NonNull Model model)
     {
         model.addAttribute("reader", new Reader());
@@ -32,16 +31,16 @@ public class ReadersController {
     public String addReader(@ModelAttribute Reader reader)
     {
         readersRepository.save(reader);
-        return "redirect:/readers/add";
+        return "redirect:/readers/list";
     }
 
-    @GetMapping("/list")
+    @GetMapping("/readers/list")
     public String showReadersList(@lombok.NonNull Model model) {
         model.addAttribute("readers", readersRepository.findAll());
         return "list-readers";
     }
 
-    @GetMapping("/choose-reader")
+    @GetMapping("/readers/choose-reader")
     public String showChooseForm(Model model) {
         model.addAttribute("readers", readersRepository.findAll());
         return "choose-reader";

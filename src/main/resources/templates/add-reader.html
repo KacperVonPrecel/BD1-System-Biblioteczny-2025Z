@@ -10,7 +10,6 @@
 
 <form th:action="@{/readers/add}" th:object="${reader}" method="post">
 
-
   <label for="firstName">First Name</label>
   <input type="text" id="firstName" th:field="*{firstName}" placeholder="Enter name" required />
 
@@ -18,7 +17,7 @@
   <input type="text" id="lastName" th:field="*{lastName}" placeholder="Enter surname" required/>
 
   <label for="birthDate">Birthday</label>
-  <input type="date" id="birthDate" name="birthDate" required />
+  <input type="date" id="birthDate" th:field="*{birthDate}" required />
 
   <button type="submit">Save Reader</button>
 </form>

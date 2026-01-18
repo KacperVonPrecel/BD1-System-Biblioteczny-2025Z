@@ -7,6 +7,9 @@
 </head>
 <body>
 <h1>Borrowed History</h1>
+<div th:if="${errorMessage}" class="alert alert-danger">
+  <p th:text="${errorMessage}"></p>
+</div>
 
 <table>
   <thead>

@@ -1,6 +1,8 @@
 package pl.bd1.project.controller;
 
 import org.jspecify.annotations.NonNull;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.CallableStatementCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementCallback;
 import org.springframework.stereotype.Controller;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import pl.bd1.project.entity.*;
 import pl.bd1.project.repository.*;
 
@@ -165,17 +168,21 @@ public class BooksController
     @PostMapping("/borrow")
     @Transactional
     public String borrowBook(@RequestParam Integer bookId,
-                             @RequestParam Integer readerId) {
+                             @RequestParam Integer readerId, RedirectAttributes redirectAttributes) {
 
-        jdbcTemplate.execute(
-                "BEGIN borrow_book(?, ?); END;",
-                (PreparedStatementCallback<Object>) ps -> {
-                    ps.setInt(1, bookId);
-                    ps.setInt(2, readerId);
-                    ps.execute();
-                    return null;
-                }
-        );
+        try{
+        jdbcTemplate.execute("{call borrow_book(?, ?)}", (CallableStatementCallback<Object>) cs -> {
+            cs.setInt(1, bookId);
+            cs.setInt(2, readerId);
+            cs.execute();
+            return null;
+        });
+        }catch (DataAccessException e) {
+            String msg = e.getRootCause() != null ? e.getRootCause().getMessage() : e.getMessage();
+            redirectAttributes.addFlashAttribute("errorMessage", msg);
+            return "redirect:/available-books?readerId=" + readerId;
+        }
+
 
         return "redirect:/available-books?readerId=" + readerId;
     }

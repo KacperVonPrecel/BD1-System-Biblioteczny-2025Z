@@ -21,6 +21,10 @@
 
 <h1>Available Books</h1>
 
+<div th:if="${errorMessage}" class="alert alert-danger">
+  <p th:text="${errorMessage}"></p>
+</div>
+
 <form th:action="@{/available-books}" method="get" style="margin-bottom:20px;">
   <input type="hidden" name="readerId" th:value="${readerId}" />
   <input type="text" name="title" placeholder="Search by title..." th:value="${title}" />
