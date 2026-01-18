@@ -32,24 +32,26 @@ Testy zostały zrealizowane w postaci pakietów testujących. Wewnątrz znajduj�
 
 W skryptach testujących znajdują się następujące testy:
 
-| Test | Opis |
-| --- | --- |
-| test_no_available_copies | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_underage_restricted | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_reader_with_penalty | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_positive_unrestricted | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_positive_restricted_adult | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_return_moves_row_to_history | Test do [return_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_penalty_added_on_late_return | Test do [return_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_extend_positive | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_extend_already_extended | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_extend_after_due_date | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). |
-| test_quality_control_output | Test do [books_quality_control](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy podczas wykonywania nie zachodzą żadne błędy. |
-| test_quality_control_total_one_old | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki starszej niż 5 lat wynik odpowiednio się zmienia.  |
-| test_quality_control_total_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki wynik pozostaje taki sam. |
-| test_quality_control_total_two_old_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu 2 nowych książek starszych niż 5 lat i 1 nowszej wynik odpowiednio się zmienia. |
-| test_isbn_prefix_total_none | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym innym prefiksem niż poszukiwany wartość funkcji pozostaje taka sama. |
-| test_isbn_prefix_total | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym samym prefiksem wartość funkcji odpowiednio się zwiększa. |
+| Test | Opis                                                                                                                                                                                        |
+| --- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| test_no_available_copies | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy niedozwolone jest wypożyczenie już wypożyczonej ksiązki.                                                               |
+| test_underage_restricted | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy niedozwolone jest wypożyczenie książki z ograniczeniem wiekowym przez osobę niepełnoletnią.                            |
+| test_reader_with_penalty | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy niemożliwe jest wypożyczenie książki przez użytkownika z naliczoną karą.                                               |
+| test_positive_unrestricted | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy wypożyczenie książki nieograniczonej wiekowo przez dorosłego jest poprawnie wykonane.                                  |
+| test_positive_restricted_adult | Test do [borrow_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy wypożyczenie książki ograniczonej wiekowo przez dorosłego jest poprawnie wykonane.                                     |
+| test_return_moves_row_to_history | Test do [return_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po zwróceniu książki poprawnie usuwa się rekord z borrowed_books i zostaje wstawiony rekord do borrowed_books_history. |
+| test_penalty_added_on_late_return | Test do [return_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po zwróceniu książki po terminie naliczana jest opłata.                                                                |
+| test_extend_positive | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po przedłużeniu wypożyczenia książki zwiększa się termin jej oddania.                                         |
+| test_extend_already_extended | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy niemośliwe jest przedłużenie wypożyczenia kiedy użytkownik już raz przedłużył wypożyczenie.                   |
+| test_extend_after_due_date | Test do [extend_borrowed_book](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy niemożliwe jest przedłużenie wypożyczenia jeśli minął już termin zwrotu.                                      |
+| test_quality_control_output | Test do [books_quality_control](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy podczas wykonywania nie zachodzą żadne błędy.                                                                |
+| test_quality_control_total_one_old | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki starszej niż 5 lat wynik odpowiednio się zmienia.                      |
+| test_quality_control_total_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu jednej nowej książki wynik pozostaje taki sam.                                              |
+| test_quality_control_total_two_old_one_new | Test do [books_quality_control_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu 2 nowych książek starszych niż 5 lat i 1 nowszej wynik odpowiednio się zmienia.             |
+| test_isbn_prefix_total_none | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym innym prefiksem niż poszukiwany wartość funkcji pozostaje taka sama.              |
+| test_isbn_prefix_total | Test do [books_isbn_prefix_total](#opis-procedurfunkcjiwyzwalaczy). Sprawdza czy po dodaniu książek z tym samym prefiksem wartość funkcji odpowiednio się zwiększa.                         |
+
+W plikach z testami istnieje możliwość puszczenia wszystkich testów z danego pliku.
 
 ## Opis tabel
 

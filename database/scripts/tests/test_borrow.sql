@@ -309,7 +309,7 @@ BEGIN
     WHEN OTHERS THEN
         ROLLBACK;
         DBMS_OUTPUT.PUT_LINE(
-                'ERROR in test_positive_restricted_adult: ' || SQLERRM
+                'ERROR in test_positive_unrestricted: ' || SQLERRM
             );
         RETURN FALSE;
 END;
